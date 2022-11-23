@@ -1,0 +1,59 @@
+# PowerDNS
+
+## Overview
+
+Starchart uses the [PowerDNS Authoritative Server](https://www.powerdns.com/auth.html) for our DNS management.  We chose it due to its ability to dynamically manage DNS records via an API.
+
+This page collects various pieces of information related to PowerDNS, how we use it, and links to resources we need.
+
+## Resources
+
+- [PowerDNS](https://www.powerdns.com/)
+    - [PowerDNS Authoritative Server](https://www.powerdns.com/auth.html)
+    - [PowerDNS Open Source](https://www.powerdns.com/opensource.html) and [github.com/PowerDNS](https://github.com/PowerDNS/)
+    - [Docker Usage](https://github.com/PowerDNS/pdns/blob/master/Docker-README.md) and [hub.docker.com/u/powerdns images](https://hub.docker.com/u/powerdns)
+- [PowerDNS Docs](https://doc.powerdns.com/authoritative/indexTOC.html)
+    - [Installing PowerDNS](https://doc.powerdns.com/authoritative/installation.html)
+    - [Basic Setup](https://doc.powerdns.com/authoritative/guides/basic-database.html)
+    - [Database Backends](https://doc.powerdns.com/authoritative/backends/index.html)
+    - [Authoritative Server Settings](https://doc.powerdns.com/authoritative/settings.html)
+    - [Built-in Webserver and HTTP API](https://doc.powerdns.com/authoritative/http-api/index.html)
+    - [pdnsutil](https://doc.powerdns.com/authoritative/manpages/pdnsutil.1.html) command line tool
+
+## Running the Authoritative Server via Docker
+
+### Docker Hub Images
+
+The "auth" server (short for _Authoritative_) can be [run from Docker](https://github.com/PowerDNS/pdns/blob/master/Docker-README.md) using one of the various the [official `powerdns/pdns-auth-*` images on Docker Hub](https://hub.docker.com/u/powerdns).  NOTE: unlike many other Docker images, PowerDNS uses image names vs. tags to do releases.  For example: 
+
+- [powerdns/pdns-auth-master](https://hub.docker.com/r/powerdns/pdns-auth-master) for the latest changes from the `master` branch
+- [powerdns/pdns-auth-47](https://hub.docker.com/r/powerdns/pdns-auth-47) for version `v4.7.x`
+- [powerdns/pdns-auth-46](https://hub.docker.com/r/powerdns/pdns-auth-46) for version `v4.6.x`
+- and so on...
+
+### Running a Container
+
+To run a container based on `v4.7.x` (there is likely a newer release) locally, you can do the following:
+
+```sh
+docker run --rm --name pdns-auth --env PDNS_AUTH_API_KEY=secret_key -p 1053:53 -p 1053:53/udp -p 8081:8081 powerdns/pdns-auth-47
+```
+
+This command does the following:
+
+1. Starts a new container based the `powerdns/pdns-auth-47` image, which will be removed automatically when we are finished
+2. Names the container `pdns-auth`
+3. Defines the `PDNS_AUTH_API_KEY` to be `secret_key`, which is needed to access the web API
+4. Publishes 3 separate ports on the host (`1053` tcp, `1053` udp, and `8081`)
+
+You can also add a trailing `-d` to run it in the background:
+
+```sh
+docker run --rm --name pdns-auth --env PDNS_AUTH_API_KEY=secret_key -p 1053:53 -p 1053:53/udp -p 8081:8081 powerdns/pdns-auth-47 -d
+```
+
+You can now login to the web server at http://127.0.0.1:8081 using:
+
+- *username*: `root`
+- *password*: `secret_key`
+
