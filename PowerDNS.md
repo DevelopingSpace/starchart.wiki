@@ -52,8 +52,14 @@ You can also add a trailing `-d` to run it in the background:
 docker run --rm --name pdns-auth --env PDNS_AUTH_API_KEY=secret_key -p 1053:53 -p 1053:53/udp -p 8081:8081 powerdns/pdns-auth-47 -d
 ```
 
-You can now login to the web server at http://127.0.0.1:8081 using:
+You can now login to the web server at http://127.0.0.1:8081 using the following credentials:
 
 - *username*: `root`
 - *password*: `secret_key`
 
+Similarly, you can access the [HTTP API](https://doc.powerdns.com/authoritative/http-api/index.html#working-with-the-api) by including the `PDNS_AUTH_API_KEY` we specified above:
+
+```sh
+$ curl -s -H "X-API-Key: secret_key" http://127.0.0.1:8081/api/v1/servers/localhost
+{"autoprimaries_url": "/api/v1/servers/localhost/autoprimaries{/autoprimary}", "config_url": "/api/v1/servers/localhost/config{/config_setting}", "daemon_type": "authoritative", "id": "localhost", "type": "Server", "url": "/api/v1/servers/localhost", "version": "4.7.2", "zones_url": "/api/v1/servers/localhost/zones{/zone}"}
+```
