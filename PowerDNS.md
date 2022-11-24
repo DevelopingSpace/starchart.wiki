@@ -38,7 +38,12 @@ The "auth" server (short for _Authoritative_) can be [run from Docker](https://g
 To run a container based on `v4.7.x` (there is likely a newer release) locally, you can do the following:
 
 ```sh
-docker run --rm --name pdns-auth --env PDNS_AUTH_API_KEY=secret_key -p 1053:53 -p 1053:53/udp -p 8081:8081 powerdns/pdns-auth-47
+docker run \
+  --rm \
+  --name pdns-auth \
+  --env PDNS_AUTH_API_KEY=secret_key \
+  -p 1053:53 -p 1053:53/udp -p 8081:8081 \
+  powerdns/pdns-auth-47
 ```
 
 This command does the following:
@@ -51,7 +56,13 @@ This command does the following:
 You can also add a trailing `-d` to run it in the background:
 
 ```sh
-docker run --rm --name pdns-auth --env PDNS_AUTH_API_KEY=secret_key -p 1053:53 -p 1053:53/udp -p 8081:8081 powerdns/pdns-auth-47 -d
+docker run \
+  --rm \
+  --name pdns-auth \
+  --env PDNS_AUTH_API_KEY=secret_key \
+  -p 1053:53 -p 1053:53/udp -p 8081:8081 \
+  powerdns/pdns-auth-47 \
+  -d
 ```
 
 You can now login to the web server at http://127.0.0.1:8081 using the following credentials:
