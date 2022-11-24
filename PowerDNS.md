@@ -132,9 +132,10 @@ NOTE: the server is accessible at port `8081` of our host (e.g., http://127.0.0.
 curl -s \
   -H "X-API-KEY: secret_key" \
   -H "Content-Type: application/json" \
-  -d '{"name": "bar.com.", "type": "Zone", "kind": "Native"}' \
+  -d '{"name": "bar.com.", "kind": "Native"}' \
   http://127.0.0.1:8081/api/v1/servers/localhost/zones
 {"account": "", "api_rectify": false, "catalog": "", "dnssec": false, "edited_serial": 2022112401, "id": "bar.com.", "kind": "Native", "last_check": 0, "master_tsig_key_ids": [], "masters": [], "name": "bar.com.", "notified_serial": 0, "nsec3narrow": false, "nsec3param": "", "rrsets": [{"comments": [], "name": "bar.com.", "records": [{"content": "a.misconfigured.dns.server.invalid. hostmaster.bar.com. 2022112401 10800 3600 604800 3600", "disabled": false}], "ttl": 3600, "type": "SOA"}], "serial": 2022112401, "slave_tsig_key_ids": [], "soa_edit": "", "soa_edit_api": "DEFAULT", "url": "/api/v1/servers/localhost/zones/bar.com."}
 
 # todo, finish similar examples with API...
+# See tests for hints at https://github.com/PowerDNS/pdns/blob/master/regression-tests.api/test_Zones.py
 ```
