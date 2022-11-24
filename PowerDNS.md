@@ -8,6 +8,7 @@ This page collects various pieces of information related to PowerDNS, how we use
 
 ## Resources
 
+- [An introduction to DNS](https://powerdns.org/hello-dns/)
 - [PowerDNS](https://www.powerdns.com/)
     - [PowerDNS Authoritative Server](https://www.powerdns.com/auth.html)
     - [PowerDNS Open Source](https://www.powerdns.com/opensource.html) and [github.com/PowerDNS](https://github.com/PowerDNS/)
@@ -19,6 +20,7 @@ This page collects various pieces of information related to PowerDNS, how we use
     - [Authoritative Server Settings](https://doc.powerdns.com/authoritative/settings.html)
     - [Built-in Webserver and HTTP API](https://doc.powerdns.com/authoritative/http-api/index.html)
     - [pdnsutil](https://doc.powerdns.com/authoritative/manpages/pdnsutil.1.html) command line tool
+- [PowerDNS Admin](https://github.com/PowerDNS-Admin/PowerDNS-Admin) web based admin console, [ngoduykhanh/powerdns-admin on Docker Hub](https://hub.docker.com/r/ngoduykhanh/powerdns-admin)
 
 ## Running the Authoritative Server via Docker
 
