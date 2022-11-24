@@ -84,7 +84,7 @@ $ pdnsutil add-record example.com @ A 192.168.1.2
 New rrset:
 example.com. 3600 IN A 192.168.1.2
 
-# Add a subdomain
+# Add a host (not: this is not a subdomain!)
 $ pdnsutil add-record example.com www A 192.168.1.2
 New rrset:
 www.example.com. 3600 IN A 192.168.1.2
