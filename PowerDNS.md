@@ -63,3 +63,46 @@ Similarly, you can access the [HTTP API](https://doc.powerdns.com/authoritative/
 $ curl -s -H "X-API-Key: secret_key" http://127.0.0.1:8081/api/v1/servers/localhost
 {"autoprimaries_url": "/api/v1/servers/localhost/autoprimaries{/autoprimary}", "config_url": "/api/v1/servers/localhost/config{/config_setting}", "daemon_type": "authoritative", "id": "localhost", "type": "Server", "url": "/api/v1/servers/localhost", "version": "4.7.2", "zones_url": "/api/v1/servers/localhost/zones{/zone}"}
 ```
+
+## Interacting with the Server using pdnsutil
+
+We can now experiment with the server using the [`pdnsutil` cli](https://doc.powerdns.com/authoritative/manpages/pdnsutil.1.html).  An easy way to get access to a shell with everything you'll need is to use the following command:
+
+```sh
+docker exec -it pdns-auth /bin/bash
+```
+
+Now you can use `pdnsutil` against the running server.  Here are some examples you can try:
+
+```sh
+# Create a zone
+$ pdnsutil create-zone example.com
+Creating empty zone 'example.com'
+
+# Add a root A Record 
+pdnsutil add-record example.com @ A 192.168.1.2
+New rrset:
+example.com. 3600 IN A 192.168.1.2
+
+# Add a subdomain
+$ pdnsutil add-record example.com www A 192.168.1.2
+New rrset:
+www.example.com. 3600 IN A 192.168.1.2
+
+# Add a TXT record hello with value "world"
+$ pdnsutil add-record example.com hello TXT 3600 "world"
+New rrset:
+hello.foo.com. 3600 IN TXT "world"
+
+# Delete a TXT record named `hello`
+$ pdnsutil delete-rrset example.com hello TXT
+
+# List records for example.com
+$ pdnsutil list-zone example.com
+$ORIGIN .
+example.com	3600	IN	A	192.168.1.2
+example.com	3600	IN	SOA	a.misconfigured.dns.server.invalid hostmaster.example.com 0 10800 3600 604800 3600
+www.example.com	3600	IN	A	192.168.1.2
+```
+
+When you're done, you can `exit` the shell, and stop the running container with `CTRL+C`
