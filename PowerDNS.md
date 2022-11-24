@@ -80,7 +80,7 @@ $ pdnsutil create-zone example.com
 Creating empty zone 'example.com'
 
 # Add a root A Record 
-pdnsutil add-record example.com @ A 192.168.1.2
+$ pdnsutil add-record example.com @ A 192.168.1.2
 New rrset:
 example.com. 3600 IN A 192.168.1.2
 
@@ -106,3 +106,22 @@ www.example.com	3600	IN	A	192.168.1.2
 ```
 
 When you're done, you can `exit` the shell, and stop the running container with `CTRL+C`
+
+## Interacting with the Server using the HTTP API
+
+We can accomplish the same sorts of things using the [HTTP API](https://doc.powerdns.com/authoritative/http-api/index.html#working-with-the-api).
+
+NOTE: the server is accessible at port `8081` of our host (e.g., http://127.0.0.1:8081).  Also, every API call will require us to include the `X-API-Key` header, using the value we specified above in our `PDNS_AUTH_API_KEY` environment variable.
+
+```sh
+# Create a zone (not sure what kind should be, see:
+# https://doc.powerdns.com/authoritative/http-api/zone.html#objects)
+curl -s \
+  -H "X-API-KEY: secret_key" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "bar.com.", "type": "Zone", "kind": "Native"}' \
+  http://127.0.0.1:8081/api/v1/servers/localhost/zones
+{"account": "", "api_rectify": false, "catalog": "", "dnssec": false, "edited_serial": 2022112401, "id": "bar.com.", "kind": "Native", "last_check": 0, "master_tsig_key_ids": [], "masters": [], "name": "bar.com.", "notified_serial": 0, "nsec3narrow": false, "nsec3param": "", "rrsets": [{"comments": [], "name": "bar.com.", "records": [{"content": "a.misconfigured.dns.server.invalid. hostmaster.bar.com. 2022112401 10800 3600 604800 3600", "disabled": false}], "ttl": 3600, "type": "SOA"}], "serial": 2022112401, "slave_tsig_key_ids": [], "soa_edit": "", "soa_edit_api": "DEFAULT", "url": "/api/v1/servers/localhost/zones/bar.com."}
+
+# todo, finish similar examples with API...
+```
