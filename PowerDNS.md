@@ -1,5 +1,3 @@
-# PowerDNS
-
 ## Overview
 
 Starchart uses the [PowerDNS Authoritative Server](https://www.powerdns.com/auth.html) for our DNS management.  We chose it due to its ability to dynamically manage DNS records via an API.
