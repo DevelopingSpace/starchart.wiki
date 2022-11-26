@@ -1,5 +1,3 @@
-# Let's Encrypt TLS Certificates
-
 ## Overview
 
 Starchart uses the [Let's Encrypt](https://letsencrypt.org/) for our TLS Certificates.
