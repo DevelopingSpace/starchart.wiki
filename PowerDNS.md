@@ -16,7 +16,7 @@ This page collects various pieces of information related to PowerDNS, how we use
     - [Basic Setup](https://doc.powerdns.com/authoritative/guides/basic-database.html)
     - [Database Backends](https://doc.powerdns.com/authoritative/backends/index.html)
     - [Authoritative Server Settings](https://doc.powerdns.com/authoritative/settings.html)
-    - [Built-in Webserver and HTTP API](https://doc.powerdns.com/authoritative/http-api/index.html). See [zone.py](https://github.com/PowerDNS/pdns/blob/a66088ef248d7ea49488c86c4a3dc871c560f7b7/pdns/keyroller/pdnsapi/zone.py) for the structure of a Zone and its associated types, and the [docs](https://doc.powerdns.com/authoritative/http-api/zone.html#objects)
+    - [Built-in Webserver and HTTP API](https://doc.powerdns.com/authoritative/http-api/index.html). See [zone.py](https://github.com/PowerDNS/pdns/blob/a66088ef248d7ea49488c86c4a3dc871c560f7b7/pdns/keyroller/pdnsapi/zone.py) for the structure of a Zone and its associated types, and the [docs](https://doc.powerdns.com/authoritative/http-api/zone.html#objects).  The [test_Zones.py](https://github.com/PowerDNS/pdns/blob/f217d2a9e950c4e1ed57d7a2fa3f957feb83f5a1/regression-tests.api/test_Zones.py) file shows lots of examples of how the API can be used, and objects structured.
     - [pdnsutil](https://doc.powerdns.com/authoritative/manpages/pdnsutil.1.html) command line tool
 - [PowerDNS Admin](https://github.com/PowerDNS-Admin/PowerDNS-Admin) web based admin console, [ngoduykhanh/powerdns-admin on Docker Hub](https://hub.docker.com/r/ngoduykhanh/powerdns-admin)
 
