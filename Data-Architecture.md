@@ -134,7 +134,7 @@ If we go with option 2., we need to parse the resulting certificate (e.g., using
 |-----------|-------------|------|
 |id         |1            |Auto-Increment, Primary Key|
 |username   | "username" | Foreign Key to User table |
-|domain  | "*.username.example.com" | The Wildcard Fully Qualified Domain Name (FQDN) of the certificate|  
+|subject    | "CN=*.username.example.com" | The certificate's subject|  
 |certificate| "-----BEGIN CERTIFICATE-----..." | PEM formatted certificate |
 |privkey    | "-----BEGIN CERTIFICATE-----..." | PEM formatted private key |
 |validFrom  | Date and Time from which this certificate is valid| When the certificate was successfully created|
