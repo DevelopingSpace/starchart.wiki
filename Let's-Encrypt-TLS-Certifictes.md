@@ -50,3 +50,7 @@ https.createServer(options, (req, res) => {
   res.end('hello secure!\n');
 }).listen(8000);
 ```
+
+Let's Encrypt certificates expire in 90 days, and you are encouraged to renew them ~30 days before they expire.  Due to rate limiting, the renewal process can take multiple attempts, so starting the process early is recommended.
+
+A renewal is no different from requesting an initial certificate.  Let's Encrypt considers a request a "renewal" if the domain name(s) match those of an existing certificate.
