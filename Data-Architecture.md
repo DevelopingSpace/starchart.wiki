@@ -139,5 +139,6 @@ If we go with option 2., we need to parse the resulting certificate (e.g., using
 |privkey    | "-----BEGIN CERTIFICATE-----..." | PEM formatted private key |
 |validFrom  | Date and Time from which this certificate is valid| When the certificate was successfully created|
 |validTo  | Date and Time until which this certificate is valid|Let's Encrypt certificates expire in 90 days by default|
+|renewed  | false | Whether or not this certificate has been renewed, and whether or not to try renewing (again)|
 
 NOTE: if we do renewals, a `User` can have multiple certificates, some of which may be valid at the same time (e.g., if we renew within 30 days of expiry, both certificates would be valid for 30 days).  We would probably only want to show user's valid certificate records in the UI.
