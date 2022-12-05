@@ -44,12 +44,36 @@ When a user logs into the system for the first time, a new `User` record is crea
 
 |Column Name|Initial Value| Note |
 |-----------|-------------|------|
-|email      | "email@address.com" | Unique, Primary Key, http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress|
+|username   | "username" | Unique, Primary Key, the username portion of http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress |
+|email      | "username@address.com" | http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress|
 |name       | "Full Name" | http://schemas.microsoft.com/identity/claims/displayname|
 |createdAt  | Current Date and Time||
 |expiresAt  | 1 Year from Today | Unless renewed, expire in 1 year (i.e., delete all subdomains, revoke certificate, delete User) |
 |disabled   | false | Accounts are enabled by default, but can be disabled (subdomains disabled, account locked) |
 
 ### Subdomains
+
+A `User` can have **many** `Subdomain`s.  The `User`'s `Subdomain`s are stored in two places.  First, in a `Subdomain` table:
+
+|Column Name|Value        | Note |
+|-----------|-------------|------|
+|username   | "username" | Foreign Key to User table |
+|subdomain  | "ccp555.username.example.com." | Canonical name of subdomain in PowerDNS (note trailing `.`)|  
+|description| "CCP555 AWS Load Balancer" | Free-form information about how this domain is being used |
+|createdAt  | Current Date and Time||
+
+The second place that subdomains are stored is in the [PowerDNS](PowerDNS) authoritative DNS server using the [HTTP API](https://doc.powerdns.com/authoritative/http-api/index.html#working-with-the-api).  PowerDNS also stores its information in the database, but is managed separately (i.e., not by us).  PowerDNS stores subdomains as [`RRSet` objects](https://doc.powerdns.com/authoritative/http-api/zone.html#rrset) within a [`Zone`](https://doc.powerdns.com/authoritative/http-api/zone.html#zone) (e.g., `example.com`).
+
+Each [`RRSet` object](https://doc.powerdns.com/authoritative/http-api/zone.html#rrset) includes the following information:
+
+|Name       |Value        | Note |
+|-----------|-------------|------|
+|name       | "ccp555.username.example.com." | Canonical name of subdomain, matches Subdomain table |
+|type       | "CNAME"     | DNS Record type, one of "A", "AAAA", or "CNAME" |  
+|ttl        | 3600 | DNS TTL in seconds |
+|record.content | "some.external.domain" | Value of the DNS record (e.g., ip address, domain name) |
+|record.disabled| false | Whether or not this subdomain is disabled (maps to `disabled` in `User` table |
+
+PowerDNS allows an RRSet to include one or more [comments](https://doc.powerdns.com/authoritative/http-api/zone.html#comment), but we use our own tables (`User`, `Subdomain`) to keep track of this information.
 
 ### Certificates
