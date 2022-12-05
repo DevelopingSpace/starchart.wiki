@@ -15,10 +15,11 @@
 6. A Seneca student needs to be able to see the list of all subdomains they have created.
 7. A Seneca student needs to be able to modify an existing subdomain that they have created in order to correct a typo or update the IP address or domain mapping.
 8. A Seneca student needs to be able to delete an existing subdomain that they have created.
-9. A Seneca student needs to be able to request that a TLS/SSL certificate be created for all of their subdomains (`*.username.example.com`), and then obtain the certificate, key, etc. 
-10. A Seneca student with a TLS/SSL certificate needs to have it automatically renew without having to do any steps manually
-11. A Seneca student with a TLS/SSL certificate wants to be able to manually renew or regenerate their TLS/SSL certificate  
-12. A Seneca student with a TLS/SSL certificate wants to be able to revoke it (e.g., it is no longer needed, or has been compromised).
+9. A Seneca student needs to be able to get detailed instructions on how to use their custom subdomain with [certbot](https://certbot.eff.org/) to request and automatically renew their own TLS/SSL certificates for a service they want to run using an [HTTP Challenge](https://letsencrypt.org/docs/challenge-types/#http-01-challenge)
+9. A Seneca student needs to be able to request that a TLS/SSL certificate be created using a [DNS Challenge](https://letsencrypt.org/docs/challenge-types/#dns-01-challenge) for all of their subdomains (`*.username.example.com`), and then obtain the certificate and private key 
+10. A Seneca student with a TLS/SSL certificate managed by Starchart needs to have it automatically renew without having to do any steps manually
+11. A Seneca student with a TLS/SSL certificate managed by Starchart  wants to be able to manually renew or regenerate their TLS/SSL certificate  
+12. A Seneca student with a TLS/SSL certificate managed by Starchart  wants to be able to revoke it (e.g., it is no longer needed, or has been compromised).
 13. A Seneca student needs clear documentation in order to understand how to configure and use their subdomain/certificate with various common services, providers, and technologies.
 
 ## Administrator Stories
