@@ -77,3 +77,67 @@ Each [`RRSet` object](https://doc.powerdns.com/authoritative/http-api/zone.html#
 PowerDNS allows an RRSet to include one or more [comments](https://doc.powerdns.com/authoritative/http-api/zone.html#comment), but we use our own tables (`User`, `Subdomain`) to keep track of this information.
 
 ### Certificates
+
+Starchart allows a user to create a single, wildcard certificate for `*.username.example.com`.  This certificate is then usable for any current or future subdomain that the user might create.
+
+The user initiates the creation of the certificate (i.e., it doesn't happen automatically).  Upon successful creation, the following are created:
+
+1. Certificate Signing Request (CSR)
+1. Certificate
+3. Private Key
+
+Each of these is a string in [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) form, for example:
+
+```
+-----BEGIN CERTIFICATE-----
+MIIFMjCCAxoCCQCVordquLnq8TANBgkqhkiG9w0BAQUFADBbMQswCQYDVQQGEwJB
+VTETMBEGA1UECBMKU29tZS1TdGF0ZTEhMB8GA1UEChMYSW50ZXJuZXQgV2lkZ2l0
+cyBQdHkgTHRkMRQwEgYDVQQDEwtleGFtcGxlLmNvbTAeFw0xNzA5MTQxNDMzMTRa
+Fw0xODA5MTQxNDMzMTRaMFsxCzAJBgNVBAYTAkFVMRMwEQYDVQQIEwpTb21lLVN0
+YXRlMSEwHwYDVQQKExhJbnRlcm5ldCBXaWRnaXRzIFB0eSBMdGQxFDASBgNVBAMT
+C2V4YW1wbGUuY29tMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwi2P
+YBNGl1n78niRGDKgcsWK03TcTeVbQ1HztA57Rr1iDHAZNx3Mv4E/Sha8VKbKoshc
+mUcOS3AlmbIZX+7+9c7lL2oD+vtUZF1YUR/69fWuO72wk6fKj/eofxH9Ud5KFje8
+qrYZdJWKkPMdWlYgjD6qpA5wl60NiuxmUr44ADZDytqHzNThN3wrFruz74PcMfak
+cSUMxkh98LuNeGtqHpEAw+wliko3oDD4PanvDvp5mRgiQVKHEGT7dm85Up+W1iJK
+J65fkc/j940MaLbdISZYYCT5dtPgCGKCHgVuVrY+OXFJrD3TTm94ILsR/BkS/VSK
+NigGVPXg3q8tgIS++k13CzLUO0PNRMuod1RD9j5NEc2CVic9rcH06ugZyHlOcuVv
+vRsPGd52BPn+Jf1aePKPPQHxT9i5GOs80CJw0eduZCDZB32biRYNwUtjFkHbu8ii
+2IGkvhnWonjd4w5wOldG+RPr+XoFCIaHp5TszQ+HnUTLIXKtBgzzCKjK4eZqrck7
+xpo5B5m5V7EUxBze2LYVky+GsDsqL8CggQqJL4ZKuZVoxgPwhnDy5nMs057NCU9E
+nXcauMW9UEqEHu5NXnmGJrCvQ56wjYN3lgvCHEtmIpsRjCCWaBJYiawu1J5ZAf1y
+GTVNh8pEvO//zL9ImUxrSfOGUeFiN1tzSFlTfbcCAwEAATANBgkqhkiG9w0BAQUF
+AAOCAgEAdZZpgWv79CgF5ny6HmMaYgsXJKJyQE9RhJ1cmzDY8KAF+nzT7q4Pgt3W
+bA9bpdji7C0WqKjX7hLipqhgFnqb8qZcodEKhX788qBj4X45+4nT6QipyJlz5x6K
+cCn/v9gQNKks7U+dBlqquiVfbXaa1EAKMeGtqinf+Y51nR/fBcr/P9TBnSJqH61K
+DO3qrE5KGTwHQ9VXoeKyeppGt5sYf8G0vwoHhtPTOO8TuLEIlFcXtzbC3zAtmQj6
+Su//fI5yjuYTkiayxMx8nCGrQhQSXdC8gYpYd0os7UY01DVu4BTCXEvf0GYXtiGJ
+eG8lQT/eu7WdK83uJ93U/BMYzoq4lSVcqY4LNxlfAQXKhaAbioA5XyT7co7FQ0g+
+s2CGBUKa11wPDe8M2GVLPsxT2bXDQap5DQyVIuTwjtgL0tykGxPJPAnL2zuUy6T3
+/YzrWaJ9Os+6mUCVdLnXtDgZ10Ujel7mq6wo9Ns+u07grXZkXpmJYnJXBrwOsY8K
+Za5vFwgJrDXhWe+Fmgt1EP5VIqRCQAxH2iYvAaELi8udbN/ZiUU3K9t79MP/M3U/
+tEWAubHXsaAv03jRy43X0VjlZHmagU/4dU7RBWfyuwRarYIXLNT2FCd2z4kd3fsL
+3rB5iI+RH0uoNuOa1+UApfFCv0O65TYkp5jEWSlU8PhKYD43nXA=
+-----END CERTIFICATE-----
+```
+
+We need to decide whether to store any of this information in the database on behalf of our users.  There is no single approach here, and each option has both usability and security implications:
+
+1. We could store nothing, and simply present the certificates to the user upon creation.  The user would be responsible for safely storing these, and not losing them.  This has the benefit of not exposing the private key to anyone other than the user.  It also means that we can't do automatic renewals.  Let's Encrypt certificates expire in 90 days.  The user would have to manually request a new certificate.
+2. We could store the certificate and private key in the database upon creation.  This would decouple the initial "order" from the final "creation," which can take some time (though this is likely not a big deal).  Storing this data means that anyone who has access to the database (e.g., administrators) would also have access.  Storing the data would also enable automatic renewals, which requires the certificate and private key to be stored somewhere after a successful renewal completes.
+
+If we go with option 1., we probably don't need any data storage about certificates, since everything would be done manually, and certificate storage would be up to the user.
+
+If we go with option 2., we need to parse the resulting certificate (e.g., using [X506Certificate](https://nodejs.org/api/crypto.html#class-x509certificate)) and store at least the following:
+
+|Column Name|Value        | Note |
+|-----------|-------------|------|
+|id         |1            |Auto-Increment, Primary Key|
+|username   | "username" | Foreign Key to User table |
+|domain  | "*.username.example.com" | The Wildcard Fully Qualified Domain Name (FQDN) of the certificate|  
+|certificate| "-----BEGIN CERTIFICATE-----..." | PEM formatted certificate |
+|privkey    | "-----BEGIN CERTIFICATE-----..." | PEM formatted private key |
+|validFrom  | Date and Time from which this certificate is valid| When the certificate was successfully created|
+|validTo  | Date and Time until which this certificate is valid|Let's Encrypt certificates expire in 90 days by default|
+
+NOTE: if we do renewals, a `User` can have multiple certificates, some of which may be valid at the same time (e.g., if we renew within 30 days of expiry, both certificates would be valid for 30 days).  We would probably only want to show user's valid certificate records in the UI.
