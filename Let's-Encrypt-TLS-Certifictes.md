@@ -24,7 +24,7 @@ Let's Encrypt is a [Certificate Authority (CA)](https://en.wikipedia.org/wiki/Ce
 
 Certificates are issued for a given domain (e.g., `example.com`) or for a group of subodomains (e.g., `www.example.com`, `blog.example.com`, `mail.example.com`, etc. using the wildcard domain `*.example.com`).  Let's Encrypt requires domain owners to prove that they control the given domain(s).
 
-The ACME client must use (i.e., an existing) or generates a new public/private key pair in order to communicate with Let's Encrypt.  The client requests that Let's Encrypt issue a certificate for the given domain(s), and Let's Encrypt responds with a set of challenges, which the client uses to prove that it controls the domain(s).
+The ACME client must use (i.e., an existing) or generate a new public/private key pair in order to communicate with Let's Encrypt.  The client requests that Let's Encrypt issue a certificate for the given domain(s), and Let's Encrypt responds with a set of challenges, which the client uses to prove that it controls the domain(s).
 
 There are two types of challenges: HTTP and DNS.  Because Starchart is only focused on domain names (i.e., it provides no hosting), we use a [DNS Challenge](https://letsencrypt.org/docs/challenge-types/#dns-01-challenge).  In this type of challenge, the client must take a token from Let's Encrypt and place it in a DNS TXT record at the (sub)domain, for example: `_acme-challenge.domain.com`.  This DNS record must be publicly visible to Let's Encrypt: if we have the power to put this record on the domain's DNS, and the value matches what Let's Encrypt expects, we obviously control the domain.
 
