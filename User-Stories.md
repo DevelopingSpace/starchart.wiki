@@ -3,6 +3,7 @@
 1. A Seneca student wants to run a server/service for a course securely (i.e., using a TLS/SSL certificate).
 2. A Seneca student needs to obtain a TLS/SSL certificate as part of their coursework without spending any money or exposing personal information.
 3. A Seneca student needs to create one or more unique domain names for their course work.
+4. A Seneca professor wants to be able to have their students create subdomains/certificates for labs, assignments, projects, etc. without having to do anything manually.
 
 ## Student Stories
 
