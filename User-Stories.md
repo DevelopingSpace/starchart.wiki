@@ -7,9 +7,9 @@
 ## Student Stories
 
 1. A Seneca student needs to be able to log in securely using their existing Seneca SSO account, without needing to register a new username or password.
-2. A Seneca student needs to be able to create a new subdomain (e.g., `name1.username.example.com`) and provide an IPv4 IP Address to be used (A Record).
-3. A Seneca student needs to be able to create a new subdomain (e.g., `name2.username.example.com`) and provide an IPv6 IP Address to be used (AAAA Record).
-5. A Seneca student needs to be able to create a new subdomain (e.g., `name3.username.example.com`) and provide an existing Domain Name to be used (CNAME Record).
+2. A Seneca student needs to be able to create a new subdomain (e.g., `name1.username.example.com`) and provide an IPv4 IP Address to be used (A Record), along with information about how it will used (e.g., description, course, etc).
+3. A Seneca student needs to be able to create a new subdomain (e.g., `name2.username.example.com`) and provide an IPv6 IP Address to be used (AAAA Record), along with information about how it will used (e.g., description, course, etc).
+5. A Seneca student needs to be able to create a new subdomain (e.g., `name3.username.example.com`) and provide an existing Domain Name to be used (CNAME Record), along with information about how it will used (e.g., description, course, etc).
 6. A Seneca student needs to be able to see the list of all subdomains they have created.
 7. A Seneca student needs to be able to modify an existing subdomain that they have created in order to correct a typo or update the IP address or domain mapping.
 8. A Seneca student needs to be able to delete an existing subdomain that they have created.
