@@ -8,6 +8,7 @@ Here is a starting point for the technology we'll use to build Starchart.
 1. Back-End: node.js, Express, [Satellite](https://github.com/Seneca-CDOT/telescope/tree/master/src/satellite)
 1. Front-End Framework: React, specifically [Remix](https://remix.run/)
 1. UI Components: [Chakra UI](https://chakra-ui.com/)
+1. Auth: Seneca SSO via Azure Active Directory using [SAML2](https://blog.humphd.org/not-so-simple-saml/)
 1. Database: MySQL
 1. ORM: [Prisma](https://www.prisma.io/)
 1. Unit Testing: [Jest](https://jestjs.io/)
