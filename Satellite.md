@@ -1,0 +1,2 @@
+## Overview
+[Satellite](https://www.npmjs.com/package/@senecacdot/satellite) is a Microservice Framework utilized by the [Telescope project](https://github.com/Seneca-CDOT/telescope) that creates an [Express](https://github.com/expressjs/express) server, with many components preconfigured.     
