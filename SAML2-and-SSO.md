@@ -3,7 +3,7 @@
 
 SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally think of it as an XML payload sent over HTTP that proves an actor is who they say they are. The user identity data within these assertions are in the form of XML attributes such as email, username, etc.
 
-## A few quick definitions:
+## A few quick definitions
 
 
 **IdP**: Identity Providers. These are the services that manage and store user credentials, such as Amazon Cognito for those of us who have taken or are taking CCP.
@@ -12,7 +12,7 @@ SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally 
 
 **RP**: Relying Party. This refers to any service that is relying on an IdP for user information.
 
-## Putting them together:
+## Putting them together
 
 Generally the way this auth-tango works is that there is going to be a RP that would like to check an actor's credentials, it is in the actor's interest to provide the RP with verification so they can access the SP and the services they are after. The actor will have identity information stored in an IdP, this could be belonging to the same system in which case they would be verified and let through or it could be from another similar system that the RP could redirect to and this is where SSO and SAML come into play. If the actor has their identity information stored in another IdP that the RP trusts they can redirect to that and allow for a SAML assertion to be generated and returned that would be proof of the actors identity along with all the attributes the system would need to classify their clearance, work with select personal information, etc.  
 
