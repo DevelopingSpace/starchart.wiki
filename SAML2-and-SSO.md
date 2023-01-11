@@ -1,4 +1,4 @@
-# SAML2:
+# SAML2
 
 
 SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally think of it as an XML payload sent over HTTP that proves an actor is who they say they are. The user identity data within these assertions are in the form of XML attributes such as email, username, etc.
