@@ -1,13 +1,31 @@
+## Table of Contents
+<!-- TOC -->
+* [What is DNS?](#route53)
+* [Route53 Overview](#route53)
+  * [Infrastructure](#infrastructure)
+    * [URL Components](#url-components)
+    * [DNS Record Configuration](#dns-record-configuration)
+  * [Setup](#setup)
+    * [1. Create a Hosting Zone (via Route53)](#1-create-a-hosting-zone--via-route53-)
+    * [2. Update the Nameservers (via your domain registrar)](#2-update-the-nameservers--via-your-domain-registrar-)
+  * [Operating Route 53 (Creating DNS Records)](#operating-route-53--creating-dns-records-)
+    * [1. Create a Record (via Route53)](#1-create-a-record--via-route53-)
+    * [2. Confirm the Record](#2-confirm-the-record)
+  * [Conclusion](#conclusion)
+<!-- TOC -->
+
 ### What is DNS?
 [Introduction to Domain Name System by Amazon Web Service](https://www.youtube.com/watch?v=e2xLV7pCOLI)
 
 ### Route 53 Overview
 
+Route53 is a DNS service provided by Amazon. It is a very powerful tool that can be used to create a highly available and scalable infrastructure. It is also a very complex tool that can be used to create a very complex infrastructure. This document will cover the basics of Route53 and how to use it to create a simple infrastructure.
+
 Below diagram simplifies what Amazon Route 53 does as DNS service. One of the benefits using Route 53 is to monitor AWS instances and send the traffic to an appropriate instance. If Seneca ITS needs global service, it can be very useful. At least, Route 53 can monitor the instance's health and send the traffic to other instances when needed. 
 
-Route 53 can be configured easily with AWS services, but also with other non AWS resources. 
-
 ![image](https://user-images.githubusercontent.com/59734889/211712255-96ec99ca-fa90-44d0-a48a-37f396b9dce6.png)
+
+Route 53 can be configured easily with AWS services, but also with other non AWS resources. 
 
 [Route 53 Explained and Tutorial by Simplilearn](https://www.youtube.com/watch?v=BtiS0QyiTK8)
 
