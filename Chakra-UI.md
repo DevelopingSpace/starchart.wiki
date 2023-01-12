@@ -2,7 +2,7 @@
 ---
 
 [Chakra UI](https://chakra-ui.com/) is a library that allows its developers to have an easier time creating the UI of their ReactJs website, by providing them with components that are both easy to use and customize.
-<br />
+<br /><br />
 ### Basic Usage ###
 ---
 
@@ -57,7 +57,7 @@ Unlike before, where developers have to spend a considerable amount of times ali
 
 ### Notable Features ###
 ---
-
+<br /><br />
 #### Custom Components ####
 ---
 
@@ -116,3 +116,4 @@ Other features such as forms are also available. This can range from a simple `b
 
 
 ![Image description](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/d5jidi3p2hozmbbcb7ob.png)
+
