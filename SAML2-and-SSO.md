@@ -30,4 +30,9 @@ the Service Provider is the Launcher that has the games you would like to play,
 
 and there would be a SAML assertion created with the info Epic wants.
 
+David has previously written a [SAML blog](https://blog.humphd.org/not-so-simple-saml/) when first getting it working with Telescope and has some code explanation in here as well.
+
+If you would like another similar practical example he also outlines the SP and IdP in the Telescope case.
+
+
 
