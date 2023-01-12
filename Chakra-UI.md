@@ -55,7 +55,7 @@ Unlike before, where developers have to spend a considerable amount of times ali
 
 
 ## Notable Features ##
-
+---
 <br />
 
 ### Custom Components ###
@@ -78,12 +78,14 @@ The library provides its users the ability to send alert notifications through t
 
 ![Image description](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/rw6iuij4bwd7yb93hzw9.png)
 
+<br/>
 
 #### Form ####
 
 Other features such as forms are also available. This can range from a simple `button` to a `select` form
+<br/><br/>
 
-##### Button #####
+> Button
 
 ```js
 <Stack spacing={4} direction='row' align='center'>
@@ -103,9 +105,9 @@ Other features such as forms are also available. This can range from a simple `b
 ```
 
 ![Image description](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/5bgpc8sd7a7kuz8xwhj7.png)
-<br/>
+<br/><br/>
 
-##### Select #####
+> Select
 
 ```js
 <Select placeholder='Select option'>
