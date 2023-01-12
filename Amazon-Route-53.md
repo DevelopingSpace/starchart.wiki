@@ -15,10 +15,10 @@
   * [Conclusion](#conclusion)
 <!-- TOC -->
 
-### What is DNS?
+## What is DNS?
 [Introduction to Domain Name System by Amazon Web Service](https://www.youtube.com/watch?v=e2xLV7pCOLI)
 
-### Route 53 Overview
+## Route 53 Overview
 
 Route53 is a DNS service provided by Amazon. It is a very powerful tool that can be used to create a highly available and scalable infrastructure. It is also a very complex tool that can be used to create a very complex infrastructure. This document will cover the basics of Route53 and how to use it to create a simple infrastructure.
 
@@ -74,4 +74,60 @@ And finally, depending on the project specification, a **wildcard project-level*
 - AWS CLI or AWS Tools for PowerShell
 - AWS Management Console
 
+## Setup
+In this setup I will use the TLD `bytechlabs.com` (this will be `starchart.com` in our case) registered via Namecheap (a domain registrar).
+​
+### 1. Create a Hosting Zone (via Route53)
+Visit the Route53 dashboard, and click on the **"Create hosted zone"** button.
+![Route53 dashboard](https://i.imgur.com/CiEcp0y.png)
+​
+
+This will take you to the **"Create hosted zone"** page, where you will need to enter the domain name you want to create a hosting zone for. In our case, we will use `bytechlabs.com`.
+
+
+![Create hosted zone](https://i.imgur.com/hC7qT4U.png)​
+
+After clicking on the **"Create hosted zone"** button, you will be taken to a similar page as below, and will be given a list of 4 nameservers.
+
+![Create hosted zone](https://i.imgur.com/OIQHOhK.png)
+​
+### 2. Update the Nameservers (via your domain registrar)
+Now that we have the nameservers, we need to update the nameservers for our domain `bytechlabs.com` to the ones provided by Route53. The process of updating the nameservers will vary depending on the domain registrar you are using. In my case, I am using Namecheap, so I will show you how to update the nameservers for Namecheap.
+​
+Open the Namecheap dashboard, and open your domain's settings page. You will see a **Nameservers** section, where you can update the nameservers.
+Make sure to switch the DNS from `Namecheap DNS` to `Custom DNS`. This will allow you to enter your own nameservers.
+Create the 4 nameservers provided by Route53, and click on the **"Save"** button.
+![Namecheap dashboard](https://i.imgur.com/4tmzBMU.png)
+
+## Operating Route 53 (Creating DNS Records)
+Now that we have our hosted zone created, and our nameservers updated, we can start creating DNS records. DNS records are how you define what happens when a certain domain is visited, for example, what happens if we visit `alex.starchart.com`, or `web322.alex.starchart.com`, this will be the main workflow of Starchart.
+### 1. Create a Record (via Route53)
+Now that we have updated the nameservers, we can create a record for our domain. We will create a record to redirect from `seneca.bytechlabs.com` to `myseneca.ca`.
+Open the Route53 dashboard, click on the **"Hosted zones"** button on the left sidebar, and open the Hosted Zone for `bytechlabs.com`.
+
+![Route53 dashboard](https://i.imgur.com/ULkOo2K.png)
+​
+Click on the **"Create record"** button, and enter the following details:
+ - Name: `seneca`
+ - Type: `CNAME`
+ - Value: `myseneca.ca`
+ - TTL: `300`
+​
+![Create record](https://i.imgur.com/rydiBre.png)
+​
+Fill in the details, and click on the **"Create Record"** button. This will create a record that will redirect `seneca.bytechlabs.com` to `myseneca.ca`.
+![Create record](https://i.imgur.com/NOMZWyK.png)
+
+**Note:** All domain names and values in Route53 are stored as lowercase characters (So if you want to redirect to https://www.youtube.com/watch?v=dQw4w9WgXcQ, you will have to specify the uppercase characters using their 3-digit octal code available here, [more info here.](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DomainNameFormat.html#:~:text=domain%20names.-,Formatting%20domain%20names%20for%20hosted%20zones%20and%20records,-For%20hosted%20zones))
+​
+### 2. Confirm the Record
+Now, if you visit `seneca.bytechlabs.com`, you will be redirected to `myseneca.ca`. To confirm the DNS record is working, you can use the `dig` command or use a website like [MXToolbox](https://mxtoolbox.com/SuperTool.aspx).
+![MXToolBox](https://i.imgur.com/kXpI3LP.png)
+
+
 ![Route 53 Management Console](https://user-images.githubusercontent.com/59734889/211873529-3d1359b4-5902-4a73-95d9-36bc989985e4.png)
+
+## Conclusion
+The same workflow described above can be achieved using Route53's API, which can be used to automate the process of creating a hosting zone and creating records.
+​
+A possible infrastructure could look like this: User -> [ Starchart Frontent -> Starchart Backend ] -> Route53, where all the user data is processed in the Starchart abstraction layer and also provides authentication, authorization, and validation.
