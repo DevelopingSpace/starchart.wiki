@@ -1,17 +1,19 @@
 ## Table of Contents
 <!-- TOC -->
-* [What is DNS?](#route53)
-* [Route53 Overview](#route53)
-  * [Route 53 Features](#)
+* [What is DNS?](#what-is-dns)
+* [Route 53 Overview](#route-53-overview)
+  * [Route 53 Features](#route-53-features)
   * [Infrastructure](#infrastructure)
     * [URL Components](#url-components)
     * [DNS Record Configuration](#dns-record-configuration)
-  * [Setup](#setup)
+    * [Ways of Accessing Route 53](#ways-of-accessing-route-53)
+  * [Setup Using Management Console](#setup-using-management-console)
     * [1. Create a Hosting Zone (via Route53)](#1-create-a-hosting-zone--via-route53-)
     * [2. Update the Nameservers (via your domain registrar)](#2-update-the-nameservers--via-your-domain-registrar-)
   * [Operating Route 53 (Creating DNS Records)](#operating-route-53--creating-dns-records-)
     * [1. Create a Record (via Route53)](#1-create-a-record--via-route53-)
     * [2. Confirm the Record](#2-confirm-the-record)
+  * [Setup Using Route 53 API](#setup-using-route-53-api)
   * [Conclusion](#conclusion)
 <!-- TOC -->
 
@@ -68,13 +70,13 @@ And finally, depending on the project specification, a **wildcard project-level*
  - Redirect the wildcard domain to the user-level root domain, so if someone visits a non-existent domain such as `404.alex.starchart.com` it will **automatically* redirect to `alex.starchart.com`.
  - Show a 404 page, so if someone visits a non-existent domain such as `404.alex.starchart.com` it will show a static 404 page.
 
-### Accessing Route 53
+### Ways of Accessing Route 53
 - AWS SDK
 - Route 53 API
 - AWS CLI or AWS Tools for PowerShell
 - AWS Management Console
 
-## Setup
+## Setup Using Management Console
 In this setup I will use the TLD `bytechlabs.com` (this will be `starchart.com` in our case) registered via Namecheap (a domain registrar).
 ​
 ### 1. Create a Hosting Zone (via Route53)
