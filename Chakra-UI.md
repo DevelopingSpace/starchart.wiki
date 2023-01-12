@@ -4,7 +4,7 @@
 [Chakra UI](https://chakra-ui.com/) is a library that simplifies the process of creating the front-end of their website, by providing them with tools that are both easy to learn, and implement
 <br /><br />
 
-### Basic Usage ###
+## Basic Usage ##
 ---
 
 The snippet below displays the simplicity of creating a UI directly from the components
@@ -56,17 +56,17 @@ The image below is the output for the snippet above
 Unlike before, where developers have to spend a considerable amount of times aligning the contents of a card. Now they are able to directly influence the UI from the components itself. This also lessen the time spent of newer developers when it comes to working with the front-end's UI
 
 
-### Notable Features ###
+## Notable Features ##
 ---
 <br />
 
-#### Custom Components ####
+### Custom Components ###
 ---
 
 Chakra UI provides components for multitude of use
 <br/>
 
-##### Feedback #####
+#### Feedback ####
 
 The library provides its users the ability to send alert notifications through the use of the `Alert` component
 
@@ -81,11 +81,11 @@ The library provides its users the ability to send alert notifications through t
 ![Image description](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/rw6iuij4bwd7yb93hzw9.png)
 
 
-##### Form #####
+#### Form ####
 
 Other features such as forms are also available. This can range from a simple `button` to a `select` form
 
-###### Button ######
+##### Button #####
 
 ```js
 <Stack spacing={4} direction='row' align='center'>
@@ -106,7 +106,8 @@ Other features such as forms are also available. This can range from a simple `b
 
 ![Image description](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/5bgpc8sd7a7kuz8xwhj7.png)
 <br/>
-###### Select ######
+
+##### Select #####
 
 ```js
 <Select placeholder='Select option'>
