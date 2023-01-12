@@ -55,8 +55,6 @@ Unlike before, where developers have to spend a considerable amount of times ali
 
 
 ## Notable Features ##
----
-<br />
 
 ### Custom Components ###
 ---
