@@ -24,7 +24,7 @@ In this case...
 
 the Relying Party is Epic's Login system that is gatekeeping you,
 
-the IdP would be whatever Google uses as an IdP to store your info,
+the IdP would be Google Sign-in,
 
 the Service Provider is the Launcher that has the games you would like to play,
 
