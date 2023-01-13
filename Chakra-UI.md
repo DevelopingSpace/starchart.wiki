@@ -59,12 +59,13 @@ Unlike before, where developers have to spend a considerable amount of times ali
 ### Custom Components ###
 ---
 
-Chakra UI provides components for multitude of use
+The library provides its developers a multitude of pre-made components, that can cut developer's time when designing the front-end
+
 <br/>
 
 #### Feedback ####
 
-The library provides its users the ability to send alert notifications through the use of the `Alert` component
+The library provides its users the ability to send alert notifications through the use of the [alert](https://chakra-ui.com/docs/components/alert) component
 
 ```js
 <Alert status='error'>
@@ -80,32 +81,7 @@ The library provides its users the ability to send alert notifications through t
 
 #### Form ####
 
-Other features such as forms are also available. This can range from a simple `button` to a `select` form
-<br/><br/>
-
-> Button
-
-```js
-<Stack spacing={4} direction='row' align='center'>
-  <Button colorScheme='teal' size='xs'>
-    Button
-  </Button>
-  <Button colorScheme='teal' size='sm'>
-    Button
-  </Button>
-  <Button colorScheme='teal' size='md'>
-    Button
-  </Button>
-  <Button colorScheme='teal' size='lg'>
-    Button
-  </Button>
-</Stack>
-```
-
-![Image description](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/5bgpc8sd7a7kuz8xwhj7.png)
-<br/><br/>
-
-> Select
+Other features such as forms are also available. This can range from a simple [button](https://chakra-ui.com/docs/components/button) to a [select](https://chakra-ui.com/docs/components/select) form
 
 ```js
 <Select placeholder='Select option'>
@@ -117,4 +93,57 @@ Other features such as forms are also available. This can range from a simple `b
 
 
 ![Image description](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/d5jidi3p2hozmbbcb7ob.png)
+
+Having pre-made components helps developers managing their time, and also allows newly contributors to apply changes to each component's design
+
+
+### ChakraBaseProvider ###
+---
+
+According to [chakra-ui](https://chakra-ui.com/getting-started), the size of the component themes are one of the major factors for large initial JavaScript payload.
+
+With the release of `v2.4.2`, developers can now select the components that they want the theme to be allocated towards, simply by using `extendBaseTheme`
+
+```js
+import { ChakraBaseProvider, extendBaseTheme } from '@chakra-ui/react'
+// `@chakra-ui/theme` is a part of the base install with `@chakra-ui/react`
+import chakraTheme from '@chakra-ui/theme'
+
+const { Button } = chakraTheme.components
+
+const theme = extendBaseTheme({
+  components: {
+    Button,
+  },
+})
+
+function App() {
+  return (
+    <ChakraBaseProvider theme={theme}>
+      <Component {...pageProps} />
+    </ChakraBaseProvider>
+  )
+}
+```
+
+<br>
+
+There are a myriad more of features presented by the [library](chakra-ui.com). Down below are the list of all features it provides, and their respective description
+
+| Feature | Description |
+|---|---|
+| [Style Props](https://chakra-ui.com/docs/styled-system/style-props) | Stylize component by simply passing props |
+| [Gradient](https://chakra-ui.com/docs/styled-system/gradient) | Transitioning between two or more color |
+| [Color Mode](https://chakra-ui.com/docs/styled-system/color-mode) | Allow developers to set up the color mode of an application between `dark`, `light`, `system`, or `custom` |
+| [CSS Variables](https://chakra-ui.com/docs/styled-system/css-variables) | Automatically converts theme tokens to CSS variables so the developer don't have to |
+| [Semantic Tokens](https://chakra-ui.com/docs/styled-system/semantic-tokens) | Values of tokens are changed depending on the environment they are in |
+| [Responsive Styles](https://chakra-ui.com/docs/styled-system/responsive-styles) | Provides objects and array to contain values for a more responsive styles |
+| [Chakra Factory](https://chakra-ui.com/docs/styled-system/chakra-factory) | An object of chakra enabled JSX elements, and a function that provides custom component's to receipt chakra styled props |
+| [CLI](https://chakra-ui.com/docs/styled-system/cli) | TBD |
+| [Global Styles](https://chakra-ui.com/docs/styled-system/global-styles) | Provides a global stylize for any elements globally. Developers can also manually stylize elements from other libraries |
+| [Layer Styles](https://chakra-ui.com/docs/styled-system/text-and-layer-styles) | Save stylizes re-usable attributes to the `layerStyle` prop |
+| [Text Styles](https://chakra-ui.com/docs/styled-system/text-and-layer-styles) | Store attributes for stylizing text components such as `h1`, `h2` towards the `textStyle` prop |
+| [The `sx` Prop](https://chakra-ui.com/docs/styled-system/the-sx-prop) | TBD |
+| [RTL Support](https://chakra-ui.com/docs/styled-system/rtl-support) | Provides support for different style of reading |
+
 
