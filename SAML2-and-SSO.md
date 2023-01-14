@@ -41,11 +41,9 @@ In the Telescope project according to David's blog the claims posted had profile
 
 ## Putting them together
 
-Generally the way this auth-tango works is that there is going to be a RP that would like to check an actor's credentials, it is in the actor's interest to provide the RP with verification so they can access the SP and the services they are after. The actor will have identity information stored in an IdP, this could be belonging to the same system in which case they would be verified and let through or it could be from another similar system that the RP could redirect to and this is where SSO and SAML come into play. If the actor has their identity information stored in another IdP that the RP trusts they can redirect to that and allow for a SAML assertion to be generated and returned that would be proof of the actors identity along with all the attributes the system would need to classify their clearance, work with select personal information, etc.  
+Generally the way this auth-tango works is that there is going to be a RP that would like to check an actor's credentials, it is in the actor's interest to provide the RP with verification so they can access the SP and the services they are after. The actor will have identity information stored in an IdP, this could be belonging to the same system in which case they would be verified and let through or it could be from another trusted system that the RP could redirect to and this is where SAML comes into play. If the actor has their identity information stored in another IdP that the RP trusts they can redirect to that and allow for a SAML assertion to be generated and returned that would be proof of the actors identity along with all the claims the system would need to classify their clearance and other select personal information.  
 
-For an example lets say you work in a large company and you have a friend who is working for a partner company that occasionally develops with you on your projects. You both want to access one of your company's applications. When you go to sign into the application it checks the inhouse IdP that the company uses and allows you access since it can find you and your information. Your friend goes to do the same thing but the company's system does not recognize him, he is not a part of their IdP. For the sake of this example your company's system knows to redirect to their partner firm's IdP to allow them to sign in. Once signed in there a SAML assertion will be generated and passed back to the original system to authorize the user and transmit pertinent personal data.
-
-For another real world example you can imagine signing into the Epic Games Launcher to play Fortnite. You could have an Epic Games account and log in straight away or you could not have one and select log-in with Google. Epic Games redirects to a Google log-in form and allows retrieval of your information through Google's IdP, google will pass back a SAML2 assertion with some of your information and you will be allowed to play your games.
+For an example lets say you work in a large company and you have a friend who is working for a partner company that occasionally develops with you on your projects. You both want to access one of your company's applications. When you go to sign into the application it checks the inhouse IdP that the company uses and allows you access since it can find you and your information. Your friend goes to do the same thing but the company's system does not recognize him, he is not a part of their IdP. For the sake of this example your company's system also trusts their partner firm's IdP to allow them to sign in and allows for your friend to redirect to a different login form for it. Once signed in there a SAML assertion will be generated and passed back to the original system to authorize the user to use the aforementioned applications.
 
 In this case...
 
@@ -56,6 +54,17 @@ the IdP would be Google Sign-in,
 the Service Provider is the Launcher that has the games you would like to play,
 
 and there would be a SAML assertion created with the info Epic wants.
+
+
+For another real world example you can imagine signing into the Epic Games Launcher to play Fortnite. You could have an Epic Games account and log in straight away or you could not have one and select log-in with Google. Epic Games redirects to a Google log-in form and allows retrieval of your information through Google's IdP which it also trusts, google will pass back a SAML2 assertion with some of your information and you will be allowed to play your games.
+
+For another example closer to home lets discuss Telescope.
+
+Telescope similarly is bound to Azure Active Directory. When you request to sign in it redirects to Microsoft, once you log into Microsoft it is bound to automatically send a post back to Telescope with the user information in the format we have above. This is used to authorize the user and establish a session and cookies so that we don't have to constantly be logging in so long as Telescope trusts us.
+
+This can also be used to illustrate the power of SSO. Lets say you are already signed into Microsoft on your browser, you are looking through your Outlook. Microsoft has already verified who you are through their IdP and they have stored a cookie that establishes the relationship between your browser and their IdP. Everytime you go to sign into a new service that uses Microsoft's accounts Microsoft's IdP (Azure AD) will know from the information on the cookie in your browser who you are and will be able to automatically generate the tokens, claims and cookies needed for you to use the next service. 
+
+So lets say once more that you want to access Telescope. You are already logged into Outlook. The cookie on your browser will be used to begin the process of prompting the IdP to send the needed claims through the bindings it has with Telescope, posting the necessary information about you to grant you access to Telescope services.
 
 David has previously written a [SAML blog](https://blog.humphd.org/not-so-simple-saml/) when first getting it working with Telescope and has some code explanation in here as well.
 
