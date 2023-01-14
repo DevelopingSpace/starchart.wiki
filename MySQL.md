@@ -34,11 +34,11 @@ The official sites has a list of [MySQL software](https://dev.mysql.com/download
 
 There are also [installation and upgrade guides](https://dev.mysql.com/doc/refman/5.7/en/installing.html) for different platforms, such as Windows and Linux.
 
-## Interacting With MySQL
+## Interacting With MySQL Server
 
 As mentioned in [technical overview](https://github.com/Seneca-CDOT/starchart/wiki/MySQL#technical-overview) section, you can use APIs and connectors to work with different languages.
 
-MySQL also has different [client programs](https://dev.mysql.com/doc/refman/8.0/en/programs-client.html) for interacting with it.
- An example is [mysql](https://dev.mysql.com/doc/refman/5.7/en/mysql.html), a command-Line client that can be used to interact with a MySQL server using commands and SQL statements (See [tutorial](https://dev.mysql.com/doc/refman/5.7/en/tutorial.html)).
+MySQL also has different [client programs](https://dev.mysql.com/doc/refman/8.0/en/programs-client.html) for interacting with MySQL server.
+An example is [mysql](https://dev.mysql.com/doc/refman/5.7/en/mysql.html), a command-Line client that can be used to interact with a MySQL server using commands and SQL statements (See [tutorial](https://dev.mysql.com/doc/refman/5.7/en/tutorial.html)).
 
 Alternatively, [Prisma](https://www.prisma.io/docs/concepts/database-connectors/mysql) also supports connection to MySQL databases.
