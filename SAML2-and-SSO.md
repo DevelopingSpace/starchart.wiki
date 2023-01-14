@@ -68,8 +68,6 @@ So lets say once more that you want to access Telescope. You are already logged 
 
 David has previously written a [SAML blog](https://blog.humphd.org/not-so-simple-saml/) when first getting it working with Telescope and has some code explanation in here as well.
 
-If you would like another similar practical example he also outlines the SP and IdP in the Telescope case.
-
 ## Example videos by Microsoft Azure themselves
 
 [General Flow](https://www.youtube.com/watch?v=tCNcG1lcCHY&list=RDLVCjarTgjKcX8&index=8) is a video that explains how Authorization works between a user's browser, a website and an IdP.
