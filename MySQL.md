@@ -21,7 +21,7 @@ MySQL API can work with C, C++, Eiffel, Java, Perl, PHP, Python, Ruby, and Tcl. 
 
 **List of data types:** signed/unsigned integers 1, 2, 3, 4, and 8 bytes long, FLOAT, DOUBLE, CHAR, VARCHAR, BINARY, VARBINARY, TEXT, BLOB, DATE, TIME, DATETIME, TIMESTAMP, YEAR, SET, ENUM, and OpenGIS spatial types (geospatial data).
 
-**Connectivity:** Clients connect via TCP/IP sockets (Any platform), [named pipes](https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipes) (Windows), or Unix domain socket files (Unix). 
+**Connectivity:** Clients connect via TCP/IP sockets (Any platform), [named pipes](https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipes) (Windows), or [Unix domain socket files](https://serverfault.com/questions/124517/what-is-the-difference-between-unix-sockets-and-tcp-ip-sockets) (Unix). 
 
 **Security:** Host-based verification and encryption of password (SHA-256 hashing)
 
