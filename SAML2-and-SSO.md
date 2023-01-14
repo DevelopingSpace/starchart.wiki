@@ -16,7 +16,7 @@ SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally 
 
 **Claims**: In the case of the SAML protocol these are XML attributes such as email, username, etc that come from an IdP that claim the user is such and such.
 
-**Bindings**: I believe these are also called webhooks, these are post routes that are automated so that when an event such as a user signing in to an IdP occurs it then automatically posts pertinent user information back to the SP upon login. The SP then checks that the IdP is trust worthy and if so the claims that have been posted are used to create the user's information that will be used for the duration of the session and often stored as a cookie so that the user can click off and return to the page for a preset duration of time.
+**Bindings**: I believe these are also called webhooks, these are post routes that are automated so that when an event such as a user signing in to an IdP occurs it then automatically posts pertinent user information back to the SP upon login. The SP then checks that the IdP is trust worthy and if so the claims that have been posted are used to create the user's information that will be stored as a cookie and stored on the browser for a predetermined amount of time so that logging in over and over is not necessary for every page/service that requires authorization.
 
 In the Telescope project according to David's blog the claims posted had profile information in this JSON format. This came back from the Azure Active Directory to the callback Url he defined once a user signed into their Microsoft account.
 ```
