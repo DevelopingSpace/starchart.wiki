@@ -14,7 +14,30 @@ SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally 
 
 **SSO**: Single Sign On, meaning a user can sign in with one set of credentials across several websites so long as they allow the use of the same IdP. There will be seperate sessions, tokens and cookies for each of the websites but they are all redirected to and trust the same IdP so the same credentials can be used.
 
-**Claims**: XML attributes such as email, username, etc that come from an IdP that claim the user is such and such.
+**Claims**: In the case of the SAML protocol these are XML attributes such as email, username, etc that come from an IdP that claim the user is such and such.
+
+**Bindings**: I believe these are also called webhooks, these are post routes that are automated so that when an event such as a user signing in to an IdP occurs it then automatically posts pertinent user information back to the SP upon login. The SP then checks that the IdP is trust worthy and if so the claims that have been posted are used to create the user's information that will be used for the duration of the session and often stored as a cookie so that the user can click off and return to the page for a preset duration of time.
+
+In the Telescope project according to David's blog the claims posted had profile information in this JSON format. This came back from the Azure Active Directory to the callback Url he defined once a user signed into their Microsoft account.
+```
+{
+  "issuer": "https://sts.windows.net/...idp-uuid.../",
+  "inResponseTo": "_851...",
+  "sessionIndex": "_dfa...",
+  "nameID": "username@seneca-domain.ca",
+  "nameIDFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
+  "http://schemas.microsoft.com/identity/claims/tenantid": "...app-uuid...",
+  "http://schemas.microsoft.com/identity/claims/objectidentifier": "...uuid...",
+  "http://schemas.microsoft.com/identity/claims/displayname": "Full Name",
+  "http://schemas.microsoft.com/identity/claims/identityprovider": "https://sts.windows.net/...app-uuid.../",
+  "http://schemas.microsoft.com/claims/authnmethodsreferences": "http://schemas.microsoft.com/ws/2008/06/identity/authenticationmethod/password",
+  "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname": "Firstname",
+  "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname": "Lastname",
+  "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress": "username@seneca-domain.ca",
+  "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name": "username@seneca-domain.ca",
+  "sAMAccountName": "username"
+}
+```
 
 ## Putting them together
 
@@ -38,5 +61,10 @@ David has previously written a [SAML blog](https://blog.humphd.org/not-so-simple
 
 If you would like another similar practical example he also outlines the SP and IdP in the Telescope case.
 
+## Example videos by Microsoft Azure themselves
+
+[General Flow](https://www.youtube.com/watch?v=tCNcG1lcCHY&list=RDLVCjarTgjKcX8&index=8) is a video that explains how Authorization works between a user's browser, a website and an IdP.
+
+[SSO](https://www.youtube.com/watch?v=51B-jSOBF8U) this is a video about having multiple sessions for seperate service providers by signing on once due to them trusting the same IdP.
 
 
