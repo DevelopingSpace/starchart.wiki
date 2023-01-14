@@ -1,7 +1,7 @@
 # SAML2
 
 
-SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally think of it as an XML payload sent over HTTP that proves an actor is who they say they are. The user identity data within these assertions are in the form of XML attributes such as email, username, etc and are referred to as claims.
+SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally think of it as an XML payload sent over HTTP that proves an actor is who they say they are. The user identity data within these assertions are in the form of XML attributes such as email, username, etc and are referred to as claims. Although often times when people refer to SAML they are instead referring to the entire authentication flow that uses these assertions meaning the Service Provider redirecting to a login page for an IdP that posts back a token of user information to the website that will often cache it as a cookie so further logins will not be needed.
 
 ## A few quick definitions
 
@@ -10,15 +10,13 @@ SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally 
 
 **SP**: This stands for service provider and is what the actor would like access to, any application or website that you need authorization to access full functionality, to connect to, etc.
 
-**RP**: Relying Party. This refers to any service that is relying on an IdP for user information.
-
 **SSO**: Single Sign On, meaning a user can sign in with one set of credentials across several websites so long as they allow the use of the same IdP. There will be seperate tokens and cookies for each of the websites but they are all redirected to and trust the same IdP so the same credentials can be used. It also means that IdP initiated authentication is also possible meaning that a user is already signed-in with the IdP to access a service and when attempting to sign-into another service that uses the same IdP they are no longer prompted for their credentials and instead the IdP recognizes who they are through a cookie on their browser from the previous authentication and it begins the authentication flow from sending them the SAML assertion as if they had already provided their credentials (which they did).
 
 **Claims**: In the case of the SAML protocol these are XML attributes such as email, username, etc that come from an IdP that claim the user is such and such.
 
-**Bindings**: I believe these are also called webhooks, these are post routes that are automated so that when an event such as a user signing in to an IdP occurs it then automatically posts pertinent user information back to the SP upon login. The SP then checks that the IdP is trust worthy and if so the claims that have been posted are used to create the user's information that will be stored as a cookie and stored on the browser for a predetermined amount of time so that logging in over and over is not necessary for every page/service that requires authorization.
+**Bindings**: I believe these are also called webhooks, these are post routes that are automated so that when an event such as a user signing in to an IdP occurs it then automatically posts pertinent user information back to the SP upon login to a preconfigured route. The SP then checks that the IdP is trust worthy and if so the claims that have been posted are used to create the user's information that will be stored as a cookie and stored on the browser for a predetermined amount of time so that logging in over and over is not necessary for every page/service that requires authorization.
 
-In the Telescope project according to David's blog the claims posted had profile information in this JSON format. This came back from the Azure Active Directory to the callback Url he defined once a user signed into their Microsoft account.
+As an example in the Telescope project the claims posted had profile information in this JSON format. This came back from the Azure Active Directory to the callback Url defined in the passport configuration once a user signed into their Microsoft account.
 ```
 {
   "issuer": "https://sts.windows.net/...idp-uuid.../",
@@ -41,24 +39,24 @@ In the Telescope project according to David's blog the claims posted had profile
 
 ## Putting them together
 
-Generally the way this auth-tango works is that there is going to be a RP that would like to check an actor's credentials, it is in the actor's interest to provide the RP with verification so they can access the SP and the services they are after. The actor will have identity information stored in an IdP, this could be belonging to the same system in which case they would be verified and let through or it could be from another trusted system that the RP could redirect to and this is where SAML comes into play. If the actor has their identity information stored in another IdP that the RP trusts they can redirect to that and allow for a SAML assertion to be generated and returned that would be proof of the actors identity along with all the claims the system would need to classify their clearance and other select personal information.  
+Generally the way this auth-tango works is that there is going to be a SP that would like to check an actor's credentials, it is in the actor's interest to provide the SP with verification so they can access the services they are after. The actor will have identity information stored in an IdP, this could be belonging to the same system or it could be from another trusted system that the SP could redirect to and this is where SAML comes into play. If the actor has their identity information stored in another IdP that the SP trusts they can redirect to that and allow for a SAML assertion to be generated and returned that would be proof of the actors identity along with all the claims the system would need to classify their clearance and other select personal information.  
 
 For an example you can imagine signing into the Epic Games Launcher to play Fortnite. For the sake of this example you do not have an Epic account and are instead logging-in with Google. Epic Games Launcher Client redirects to a Google log-in form and allows retrieval of your information through Google's IdP which it also trusts, google will pass back a SAML2 assertion with some of your information to a Post route the Epic Client is set to handle your user information on and you will be authenticated and allowed to play your games.
 
 In this case...
 
-the Relying Party is Epic's Login system that is gatekeeping you,
+the Service Provider is the Epic Launcher that has the games you would like to play,
 
-the IdP would be Google Sign-in,
-
-the Service Provider is the Launcher that has the games you would like to play,
-
-and there would be a SAML assertion created with the info Epic wants.
+and the IdP would be Google Sign-in.
 
 
 For another example closer to home lets discuss Telescope.
 
 Telescope similarly is bound to Azure Active Directory. When you request to sign in it redirects to Microsoft, once you log into Microsoft it is bound to automatically send a post back to Telescope with the user information in the format we have above. This is used to authorize the user and establish cookies so that we don't have to constantly be logging in so long as Telescope trusts us.
+
+In this case the SP is Telescope,
+
+and the IdP is Azure Active Directory/The MS Login Service.
 
 This can also be used to illustrate the power of SSO. Lets say you are already signed into Microsoft on your browser, you are looking through your Outlook. Microsoft has already verified who you are through their IdP and they have stored a cookie that establishes the relationship between your browser and their IdP. Everytime you go to sign into a new service that uses Microsoft's accounts Microsoft's IdP (Azure AD) will know from the information on the cookie in your browser who you are and will be able to automatically generate the tokens, claims and cookies needed for you to use the next service. 
 
@@ -70,10 +68,14 @@ It is a better practical starting point, highlighting some of the important piec
 
 ## Example videos by Microsoft Azure themselves
 
-Like I will be doing with the presentation I aim to deliver, these are also high level overviews of how authentication works from a birds eye view. There's not much nitty gritty, they aim to give you a base understanding of the auth flow.
+Here are some high level overviews of how authentication works from the folks at Azure.
 
-[General Flow](https://www.youtube.com/watch?v=tCNcG1lcCHY&list=RDLVCjarTgjKcX8&index=8) is a video that explains how Authorization works between a user's browser, a website and an IdP.
+[![image](https://user-images.githubusercontent.com/77400826/212492084-a5ad9839-0ea3-49be-a122-5fcfb5598ad4.png)](https://www.youtube.com/watch?v=tCNcG1lcCHY&list=RDLVCjarTgjKcX8&index=8)
 
-[SSO](https://www.youtube.com/watch?v=51B-jSOBF8U) this is a video about having multiple sessions for seperate service providers by signing on once due to them trusting the same IdP.
+The above is a video that explains how Authorization works between a user's browser, a website and an IdP.
+
+[![image](https://user-images.githubusercontent.com/77400826/212492148-a7b45d09-9988-477d-88db-c175c23175c6.png)](https://www.youtube.com/watch?v=51B-jSOBF8U)
+
+The above is a video about having multiple sessions for seperate service providers by signing on once due to them trusting the same IdP.
 
 
