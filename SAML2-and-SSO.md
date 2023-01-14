@@ -64,9 +64,9 @@ This can also be used to illustrate the power of SSO. Lets say you are already s
 
 So lets say once more that you want to access Telescope. You are already logged into Outlook. The cookie on your browser will be used to begin the process of prompting the IdP to send the needed claims through the bindings it has with Telescope, posting the necessary information about you to grant you access to Telescope services.
 
-David has previously written a [SAML blog](https://blog.humphd.org/not-so-simple-saml/) when first getting it working with Telescope and has some more in-depth explanations of the endpoints you need to configure to use Seneca's SSO with Passport and Azure AD more specifically.
+David has previously written a [SAML blog](https://blog.humphd.org/not-so-simple-saml/) when first getting it working with Telescope and has some more in-depth explanations of the endpoints you need to configure to use Seneca's SSO with Passport-SAML and Azure AD more specifically.
 
-It is a better practical starting point, highlighting some of the important pieces to set such as an an entry point which is the URL for Seneca's IdP login to Azure AD and a callback URL which is where our servers should handle the posted result that the IdP returns. As we move forward and decide how we are going to implement SAML and SSO in starchart it might be worth revisiting the blog or pulling more pieces of it into this document moving forward.
+It is a better practical starting point, highlighting some of the important pieces to set such as an an entry point which is the URL for Seneca's IdP login to Azure AD and a callback URL which is where our servers should handle the posted result that the IdP returns. As we move forward and decide how we are going to implement SAML and SSO in starchart the implementation might be similar given that we are also using a Node back-end. It will be worth referencing this again.
 
 ## Example videos by Microsoft Azure themselves
 
