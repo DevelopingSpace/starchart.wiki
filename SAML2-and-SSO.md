@@ -45,6 +45,8 @@ Generally the way this auth-tango works is that there is going to be a RP that w
 
 For an example lets say you work in a large company and you have a friend who is working for a partner company that occasionally develops with you on your projects. You both want to access one of your company's applications. When you go to sign into the application it checks the inhouse IdP that the company uses and allows you access since it can find you and your information. Your friend goes to do the same thing but the company's system does not recognize him, he is not a part of their IdP. For the sake of this example your company's system also trusts their partner firm's IdP to allow them to sign in and allows for your friend to redirect to a different login form for it. Once signed in there a SAML assertion will be generated and passed back to the original system to authorize the user to use the aforementioned applications.
 
+For another real world example you can imagine signing into the Epic Games Launcher to play Fortnite. You could have an Epic Games account and log in straight away or you could not have one and select log-in with Google. Epic Games redirects to a Google log-in form and allows retrieval of your information through Google's IdP which it also trusts, google will pass back a SAML2 assertion with some of your information and you will be allowed to play your games.
+
 In this case...
 
 the Relying Party is Epic's Login system that is gatekeeping you,
@@ -55,8 +57,6 @@ the Service Provider is the Launcher that has the games you would like to play,
 
 and there would be a SAML assertion created with the info Epic wants.
 
-
-For another real world example you can imagine signing into the Epic Games Launcher to play Fortnite. You could have an Epic Games account and log in straight away or you could not have one and select log-in with Google. Epic Games redirects to a Google log-in form and allows retrieval of your information through Google's IdP which it also trusts, google will pass back a SAML2 assertion with some of your information and you will be allowed to play your games.
 
 For another example closer to home lets discuss Telescope.
 
