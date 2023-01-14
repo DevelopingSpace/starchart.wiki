@@ -1,16 +1,20 @@
 # SAML2
 
 
-SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally think of it as an XML payload sent over HTTP that proves an actor is who they say they are. The user identity data within these assertions are in the form of XML attributes such as email, username, etc.
+SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally think of it as an XML payload sent over HTTP that proves an actor is who they say they are. The user identity data within these assertions are in the form of XML attributes such as email, username, etc and are referred to as claims.
 
 ## A few quick definitions
 
 
-**IdP**: Identity Providers. These are the services that manage and store user credentials, such as Amazon Cognito for those of us who have taken or are taking CCP.
+**IdP**: Identity Providers. These are the services that manage and store user credentials, such as Amazon Cognito for those of us who have taken or are taking CCP or Azure Active Directory for the Telescope project.
 
 **SP**: This stands for service provider and is what the actor would like access to, any application or website that you need authorization to access full functionality, to connect to, etc.
 
 **RP**: Relying Party. This refers to any service that is relying on an IdP for user information.
+
+**SSO**: Single Sign On, meaning a user can sign in with one set of credentials across several websites so long as they allow the use of the same IdP. There will be seperate sessions, tokens and cookies for each of the websites but they are all redirected to and trust the same IdP so the same credentials can be used.
+
+**Claims**: XML attributes such as email, username, etc that come from an IdP that claim the user is such and such.
 
 ## Putting them together
 
