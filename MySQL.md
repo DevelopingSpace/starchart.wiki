@@ -17,7 +17,7 @@ MySQL is written in C/C++.
 
 As the name suggests, it uses SQL. Here is [a list of SQL keyword](https://dev.mysql.com/doc/refman/5.7/en/keywords.html) and [statements](https://dev.mysql.com/doc/refman/5.7/en/sql-statements.html) for MySQL.
 
-MySQL API can work with C, C++, Eiffel, Java, Perl, PHP, Python, Ruby, and Tcl. It also has connector pogroms for .NET, C++, and so on. See [here](https://dev.mysql.com/doc/refman/5.7/en/connectors-apis.html) for details.
+MySQL API can work with C, C++, Eiffel, Java, Perl, PHP, Python, Ruby, and Tcl. It also has connector programs for .NET, C++, and so on. See [here](https://dev.mysql.com/doc/refman/5.7/en/connectors-apis.html) for details.
 
 **List of data types:** signed/unsigned integers 1, 2, 3, 4, and 8 bytes long, FLOAT, DOUBLE, CHAR, VARCHAR, BINARY, VARBINARY, TEXT, BLOB, DATE, TIME, DATETIME, TIMESTAMP, YEAR, SET, ENUM, and OpenGIS spatial types (geospatial data).
 
