@@ -30,7 +30,7 @@ It support different time zones and localization.
 The [official site](https://dev.mysql.com/doc/refman/5.7/en/features.html) has more details on the features.
 
 ## Installation And Upgrade
-The official sites has a list of [MySQL software](https://dev.mysql.com/downloads/), such as [free community server](https://dev.mysql.com/downloads/mysql/). Each has a brief description, installation instruction, and documentation.
+The official sites has a list of [MySQL community downloads](https://dev.mysql.com/downloads/), such as [free community server](https://dev.mysql.com/downloads/mysql/). Each has a brief description, installation instruction, and documentation.
 
 There are also [installation and upgrade guides](https://dev.mysql.com/doc/refman/5.7/en/installing.html) for different platforms, such as Windows and Linux.
 
