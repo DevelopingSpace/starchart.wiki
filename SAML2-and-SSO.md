@@ -12,7 +12,7 @@ SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally 
 
 **RP**: Relying Party. This refers to any service that is relying on an IdP for user information.
 
-**SSO**: Single Sign On, meaning a user can sign in with one set of credentials across several websites so long as they allow the use of the same IdP. There will be seperate tokens and cookies for each of the websites but they are all redirected to and trust the same IdP so the same credentials can be used.
+**SSO**: Single Sign On, meaning a user can sign in with one set of credentials across several websites so long as they allow the use of the same IdP. There will be seperate tokens and cookies for each of the websites but they are all redirected to and trust the same IdP so the same credentials can be used. It also means that IdP initiated authentication is also possible meaning that a user is already signed-in with the IdP to access a service and when attempting to sign-into another service that uses the same IdP they are no longer prompted for their credentials and instead the IdP recognizes who they are through a cookie on their browser from the previous authentication and it begins the authentication flow from sending them the SAML assertion as if they had already provided their credentials (which they did).
 
 **Claims**: In the case of the SAML protocol these are XML attributes such as email, username, etc that come from an IdP that claim the user is such and such.
 
