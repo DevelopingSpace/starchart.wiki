@@ -70,14 +70,8 @@ It is a better practical starting point, highlighting some of the important piec
 
 ## Example videos by Microsoft Azure themselves
 
-Here are some high level overviews of how authentication works from the folks at Azure.
+Here is the first video in a playlist of some high level overviews of how authentication works from the folks at Azure.
 
-[![image](https://user-images.githubusercontent.com/77400826/212492084-a5ad9839-0ea3-49be-a122-5fcfb5598ad4.png)](https://www.youtube.com/watch?v=tCNcG1lcCHY&list=RDLVCjarTgjKcX8&index=8)
-
-The above is a video that explains how Authorization works between a user's browser, a website and an IdP.
-
-[![image](https://user-images.githubusercontent.com/77400826/212492148-a7b45d09-9988-477d-88db-c175c23175c6.png)](https://www.youtube.com/watch?v=51B-jSOBF8U)
-
-The above is a video about having multiple sessions for seperate service providers by signing on once due to them trusting the same IdP.
+[![image](https://user-images.githubusercontent.com/77400826/212492084-a5ad9839-0ea3-49be-a122-5fcfb5598ad4.png)](https://www.youtube.com/watch?v=fbSVgC8nGz4&list=RDLVCjarTgjKcX8&index=2)
 
 
