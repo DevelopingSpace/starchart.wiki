@@ -1,3 +1,10 @@
+# Authentication vs Authorization
+
+Authentication is the verification that a username and password is correct and corresponds to an existing user.
+
+Authorization is making sure that the user that sends requests to the server is the same user that has been authenticated and that they have the roles needed to access the resources they are attempting to.
+
+
 # SAML2
 
 
@@ -12,7 +19,7 @@ SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally 
 
 **SSO**: Single Sign On, meaning a user can sign in with one set of credentials across several websites so long as they allow the use of the same IdP. There will be seperate tokens and cookies for each of the websites but they are all redirected to and trust the same IdP so the same credentials can be used. It also means that IdP initiated authentication is also possible meaning that a user is already signed-in with the IdP to access a service and when attempting to sign-into another service that uses the same IdP they are no longer prompted for their credentials and instead the IdP recognizes who they are through a cookie on their browser from the previous authentication and it begins the authentication flow from sending them the SAML assertion as if they had already provided their credentials (which they did).
 
-**STS**: Security Token Service.
+**STS**: Security Token Service. (TODO)
 
 **Claims**: In the case of the SAML protocol these are XML attributes such as email, username, etc that come from an IdP that claim the user is such and such.
 
