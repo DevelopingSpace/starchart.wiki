@@ -83,4 +83,4 @@ Here is the first video in a playlist of some high level overviews of how authen
 
 [![image](https://user-images.githubusercontent.com/77400826/212492084-a5ad9839-0ea3-49be-a122-5fcfb5598ad4.png)](https://www.youtube.com/watch?v=fbSVgC8nGz4&list=RDLVCjarTgjKcX8&index=2)
 
-
+The following is a link to a very good introduction to SAML particularly, unlike the above more general discussion around authentication https://www.youtube.com/watch?v=SvppXbpv-5k
