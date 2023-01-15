@@ -59,6 +59,11 @@ As an example in the Telescope project the claims posted had profile information
 ![image](https://user-images.githubusercontent.com/77400826/212571755-97f617bf-b2e9-4257-8c5d-28fd58d2c57f.png)
 The above is an example using telescope and Azure AD of a redirect binding that is used for a SAMLRequest, for logging us into the IdP (the previously mentioned Azure AD).
 
+This is the route that is configured as a POST binding for after you are logged in although it returned a 400 for me for some reason.
+
+![image](https://user-images.githubusercontent.com/77400826/212572058-1059a0b3-1c76-4f0c-85b4-0fe7c684dee9.png)
+
+
 ## Putting them together
 
 Generally the way this auth-tango works is that there is going to be a SP that would like to check an actor's credentials, it is in the actor's interest to provide the SP with verification so they can access the services they are after. The actor will have identity information stored in an IdP, this could be belonging to the same system or it could be from another trusted system that the SP could redirect to and this is where SAML comes into play. If the actor has their identity information stored in another IdP that the SP trusts they can redirect to that and allow for a SAML assertion to be generated and returned that would be proof of the actors identity along with all the claims the system would need to classify their clearance and other select personal information.  
