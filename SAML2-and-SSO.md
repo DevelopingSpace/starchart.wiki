@@ -23,8 +23,6 @@ SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally 
 
 **Claims**: In the case of the SAML protocol these are XML attributes such as email, username, etc that come from an IdP that claim the user is such and such.
 
-**Bindings**: There are several methods of transporting requests and responses in the SAML auth flow, these are called bindings. Two popular examples are those of HTTP Redirect Binding which is when SAML protocol messages are transmitted through URL paramaters, and HTTP Post Binding which is when SAML protocol messages are transmitted through HTML forms that are base 64 encoded [(Source)](https://www.ibm.com/docs/en/sva/9.0.4?topic=federations-saml-20-bindings). For simplicity, consider a system that uses redirect for SAML requests and Post for SAML response. Conceptualize redirect bindings as the little login forms that pop up when you press login with the huge URIs and post bindings as an automated post to a predetermined endpoint on our server that's hit after authentication.
-
 As an example in the Telescope project the claims posted had profile information in this JSON format. This came back from the Azure Active Directory to the callback Url defined in the passport configuration once a user signed into their Microsoft account.
 ```
 {
@@ -45,6 +43,8 @@ As an example in the Telescope project the claims posted had profile information
   "sAMAccountName": "username"
 }
 ```
+
+**Bindings**: There are several methods of transporting requests and responses in the SAML auth flow, these are called bindings. Two popular examples are those of HTTP Redirect Binding which is when SAML protocol messages are transmitted through URL paramaters, and HTTP Post Binding which is when SAML protocol messages are transmitted through HTML forms that are base 64 encoded [(Source)](https://www.ibm.com/docs/en/sva/9.0.4?topic=federations-saml-20-bindings). For simplicity, consider a system that uses redirect for SAML requests and Post for SAML response. Conceptualize redirect bindings as the little login forms that pop up when you press login with the huge URIs and post bindings as an automated post to a predetermined endpoint on our server that's hit after authentication.
 
 ## Putting them together
 
