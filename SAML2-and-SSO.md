@@ -75,7 +75,7 @@ David has previously written a [SAML blog](https://blog.humphd.org/not-so-simple
 
 It is a better practical starting point, highlighting some of the important pieces to set such as an an entry point which is the URL for Seneca's IdP login to Azure AD and a callback URL which is where our servers should handle the posted result that the IdP returns. As we move forward and decide how we are going to implement SAML and SSO in starchart the implementation might be similar given that we are also using a Node back-end. It will be worth referencing this again along with the Telescope implementation.
 
-In the final implementation of Telescope the authorization is done through a bearer token so that it can be passed across micro services through the header, in our implementation for starchart we may instead use be able to use sessions that we attribute to users, this remains to be seen. 
+In the final implementation of Telescope the authorization is done through a bearer token so that it can be passed across micro services through the header, in our implementation for starchart we will also have the option of using sessions, this remains to be seen. 
 
 ## Example videos by Microsoft Azure themselves
 
