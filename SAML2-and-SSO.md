@@ -10,6 +10,16 @@ Authorization is making sure that the user that sends requests to the server is 
 
 SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally think of it as an XML payload sent over HTTP that proves an actor is who they say they are. The user identity data within these assertions are in the form of XML attributes such as email, username, etc and are referred to as claims.
 
+Example SAML request response pair:
+
+Request:
+![image](https://user-images.githubusercontent.com/77400826/212522137-bc10abaf-ee1f-4811-8323-7c158f906046.png)
+
+Response:
+![image](https://user-images.githubusercontent.com/77400826/212522148-5f72f3c7-01d8-4cc1-a23f-92089f7fe7af.png)
+
+[(Source)](https://auth0.com/blog/how-saml-authentication-works/)
+
 ## A few quick definitions
 
 
