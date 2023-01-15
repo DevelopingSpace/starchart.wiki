@@ -63,6 +63,15 @@ This is the route that is configured as a POST binding for after you are logged 
 
 ![image](https://user-images.githubusercontent.com/77400826/212572058-1059a0b3-1c76-4f0c-85b4-0fe7c684dee9.png)
 
+If it is successful however Telescope will make a JWT for you and pass it to the front end so that you can use it in further calls as authorization to access protected routes. The URL you will likely first notice after login will look something like this:
+
+![image](https://user-images.githubusercontent.com/77400826/212572314-8649457d-83da-4f4d-ae5b-2d7d803d0466.png)
+
+You can actually copy and paste this access token into JWT.io as below and find the information that is stored within that is your 'passport' so to speak that will allow you access to Telescope services.
+
+![image](https://user-images.githubusercontent.com/77400826/212572282-215eb0c1-f89d-4645-aadd-6f9c1d0d9b73.png)
+
+
 
 ## Putting them together
 
