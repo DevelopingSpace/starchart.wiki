@@ -63,7 +63,7 @@ This is the route that is configured as a POST binding for after you are logged 
 
 ![image](https://user-images.githubusercontent.com/77400826/212572058-1059a0b3-1c76-4f0c-85b4-0fe7c684dee9.png)
 
-If it is successful however Telescope will make a JWT for you and pass it to the front end so that you can use it in further calls as authorization to access protected routes. The URL you will likely first notice after login will look something like this:
+The SAML authentication is done, however as an aside if it is successful Telescope will authorize you by making a JWT for you and passing it to the front end so that you can use it in further calls as authorization to access protected routes. The URL you will likely first notice after login will look something like this:
 
 ![image](https://user-images.githubusercontent.com/77400826/212572314-8649457d-83da-4f4d-ae5b-2d7d803d0466.png)
 
