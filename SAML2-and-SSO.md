@@ -8,7 +8,7 @@ Authorization is making sure that the user that sends requests to the server is 
 # SAML2
 
 
-SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally think of it as an XML payload sent over HTTP that proves an actor is who they say they are. The user identity data within these assertions are in the form of XML attributes such as email, username, etc and are referred to as claims. Although often times when people refer to SAML they are instead referring to the entire authentication flow that uses these assertions meaning the Service Provider redirecting to a login page for an IdP that posts back a token of user information to the website that will often cache it as a cookie so further logins will not be needed.
+SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally think of it as an XML payload sent over HTTP that proves an actor is who they say they are. The user identity data within these assertions are in the form of XML attributes such as email, username, etc and are referred to as claims.
 
 ## A few quick definitions
 
