@@ -15,7 +15,7 @@ SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally 
 
 **IdP**: Identity Providers. These are the services that manage and store user credentials, such as Amazon Cognito for those of us who have taken or are taking CCP or Azure Active Directory for the Telescope project.
 
-**SP**: This stands for service provider and is what the actor would like access to, any application or website that you need authorization to access full functionality, to connect to, etc.
+**SP**: This stands for service provider and is what the actor would like access to, any application or website that you need authentication to access full functionality, to connect to, etc.
 
 **SSO**: Single Sign On, meaning a user can sign in with one set of credentials across several websites so long as they allow the use of the same IdP. There will be seperate tokens and cookies for each of the websites but they are all redirected to and trust the same IdP so the same credentials can be used. It also means that IdP initiated authentication is also possible meaning that a user is already signed-in with the IdP to access a service and when attempting to sign-into another service that uses the same IdP they are no longer prompted for their credentials and instead the IdP recognizes who they are through a cookie on their browser from the previous authentication and it begins the authentication flow from sending them the SAML assertion as if they had already provided their credentials (which they did).
 
@@ -23,7 +23,7 @@ SAML2 stands for _Security Assertion Markup Language_ and you can fundamentally 
 
 **Claims**: In the case of the SAML protocol these are XML attributes such as email, username, etc that come from an IdP that claim the user is such and such.
 
-**Bindings**: I believe these are also called webhooks, these are post routes that are automated so that when an event such as a user signing in to an IdP occurs it then automatically posts pertinent user information back to the SP upon login to a preconfigured route. The SP then checks that the IdP is trust worthy by checking the signature that comes with the SAML response against the public certificate for the IdP and if it is trustworth the claims that have been posted are used to create the user's information that will be stored as a cookie and stored on the browser for a predetermined amount of time so that logging in over and over is not necessary for every page/service that requires authorization.
+**Bindings**: I believe these are also called webhooks, these are post routes that are automated so that when an event such as a user signing in to an IdP occurs it then automatically posts pertinent user information back to the SP upon login to a preconfigured route. The SP then checks that the IdP is trust worthy by checking the signature that comes with the SAML response against the public certificate for the IdP and if it is trustworth the claims that have been posted are used to create the user's information that will be stored as a cookie and stored on the browser for a predetermined amount of time so that logging in over and over is not necessary for every page/service that requires authentication.
 
 As an example in the Telescope project the claims posted had profile information in this JSON format. This came back from the Azure Active Directory to the callback Url defined in the passport configuration once a user signed into their Microsoft account.
 ```
