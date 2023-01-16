@@ -1,7 +1,12 @@
 ## Overview
 [Satellite](https://www.npmjs.com/package/@senecacdot/satellite) is a Microservice Framework utilized by the [Telescope project](https://github.com/Seneca-CDOT/telescope) that helps creates an [Express](https://github.com/expressjs/express) server, with many components preconfigured. Furthermore, Satellite has built-in support for node modules such as [cors](https://www.npmjs.com/package/cors) and [Helmet](https://www.npmjs.com/package/helmet), with default settings, eliminating the need for manual installation and configuration.     
 
-## Installation And Configuration
+## Table of Contents
+- [Installation and Configuration](#Installation-and-configuration)
+- [Basic Usage](#Basic-Usage)
+- [Express vs. Satellite]()
+
+## Installation and Configuration
 Satellite can be installed as a dependency in a Nodejs project using the following `npm` command:
 
 ```bash
@@ -15,15 +20,6 @@ To use Satellite, the following JWT verification-specific environment variables 
 | `JWT_AUDIENCE`  | the audience (aud) claim expected in JWT token verification  |
 | `JWT_ISSUER`  | the issuer (iss) claim expected in JWT token verification |
 
-## Example Usage
-- [Basic Usage](#Basic-Usage)
-- [Contructor Options](#Constructor-Options)
-- [Middleware](#Middleware)
-- [Logger](#Logger)
-- [Hash](#Hash)
-- [Create Service Token](#Create-Service-Token)
-- [Create Error](#Create-Error)
-- [fetch](#fetch)
 
 ### Basic Usage
 ```javascript
@@ -51,11 +47,5 @@ service.start(HTTP_PORT, () => {
 <img width="901" alt="terminal output" src="https://user-images.githubusercontent.com/50856799/212576387-39428b64-5b33-40f4-86bc-89ca48894b87.png">
 <img width="1343" alt="browser output" src="https://user-images.githubusercontent.com/50856799/212576398-7a126f53-99c5-426b-864d-83d42a8e3dfa.png">
 
-
-### Constructor Options
-### Middleware
-### Logger
-### Hash
-### Create Service Token
-### Create Error
-### fetch
+### Express vs. Satellite
+Express is a Nodejs framework used to develop the backend of a web application. Being a Nodejs *framework* means Express is a customized version of Nodejs with preconfigured components, to speed up development. 
