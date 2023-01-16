@@ -57,7 +57,7 @@ The URL specified is opened in an incognito window with the playwright inspector
 In addition the `Pick Locator` button allows you to select any element on the page and get a selector for it.
 
 ## Additional options
-Codegen also provides additional options such as emulating different screen sizes and devices as well as saving cookies and localstorage between tests to eliminate the need to login. More information can be found [here](https://playwright.dev/docs/codegen).
+Codegen also provides additional options such as emulating different screen sizes and devices as well as saving cookies and localStorage between tests to eliminate the need to login. More information can be found [here](https://playwright.dev/docs/codegen).
 
 # Test Reports
 Playwright has [multiple reporters](https://playwright.dev/docs/test-reporters) that generate reports in different formats, including an HTML Reporter.  
