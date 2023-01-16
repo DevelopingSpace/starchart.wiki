@@ -48,4 +48,4 @@ service.start(HTTP_PORT, () => {
 <img width="1343" alt="browser output" src="https://user-images.githubusercontent.com/50856799/212576398-7a126f53-99c5-426b-864d-83d42a8e3dfa.png">
 
 ### Express vs. Satellite
-Express is a Nodejs framework used to develop the backend of a web application. Being a Nodejs *framework* means Express is a customized version of Nodejs with preconfigured components, to speed up development. 
+Express is a Nodejs framework used to develop the backend of a web application. Being a Nodejs *framework* means Express is a customized version of Nodejs with preconfigured components to speed up development. On the other hand, Satellite is a microservice framework, running Express under the hood to create a server with many settings enabled, requiring minimal configuration from the developers.  
