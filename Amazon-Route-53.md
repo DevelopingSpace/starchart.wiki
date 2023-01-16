@@ -13,7 +13,6 @@
   * [Operating Route 53 (Creating DNS Records)](#operating-route-53--creating-dns-records-)
     * [1. Create a Record (via Route53)](#1-create-a-record--via-route53-)
     * [2. Confirm the Record](#2-confirm-the-record)
-  * [Setup Using Route 53 API](#setup-using-route-53-api)
   * [Conclusion](#conclusion)
 <!-- TOC -->
 
