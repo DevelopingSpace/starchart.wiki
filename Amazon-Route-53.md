@@ -110,6 +110,27 @@ POST /2013-04-01/hostedzone HTTP/1.1
     </VPC>
 </CreateHostedZoneRequest>
 ```
+
+- Using JavaScript SDK: https://docs.aws.amazon.com/Route53/latest/APIReference/API-actions-by-function.html
+```javascript
+var params = {
+  CallerReference: 'STRING_VALUE', /* required */
+  Name: 'STRING_VALUE', /* required */
+  DelegationSetId: 'STRING_VALUE',
+  HostedZoneConfig: {
+    Comment: 'STRING_VALUE',
+    PrivateZone: true || false
+  },
+  VPC: {
+    VPCId: 'STRING_VALUE',
+    VPCRegion: us-east-1 | us-east-2 | us-west-1 | us-west-2 | eu-west-1 | eu-west-2 | eu-west-3 | eu-central-1 | eu-central-2 | ap-east-1 | me-south-1 | us-gov-west-1 | us-gov-east-1 | us-iso-east-1 | us-iso-west-1 | us-isob-east-1 | me-central-1 | ap-southeast-1 | ap-southeast-2 | ap-southeast-3 | ap-south-1 | ap-south-2 | ap-northeast-1 | ap-northeast-2 | ap-northeast-3 | eu-north-1 | sa-east-1 | ca-central-1 | cn-north-1 | af-south-1 | eu-south-1 | eu-south-2
+  }
+};
+route53.createHostedZone(params, function(err, data) {
+  if (err) console.log(err, err.stack); // an error occurred
+  else     console.log(data);           // successful response
+});
+```
 ​
 ### 2. Update the Nameservers (via your domain registrar)
 Now that we have the nameservers, we need to update the nameservers for our domain `bytechlabs.com` to the ones provided by Route53. The process of updating the nameservers will vary depending on the domain registrar you are using. In my case, I am using Namecheap, so I will show you how to update the nameservers for Namecheap.
@@ -186,6 +207,45 @@ POST /2013-04-01/hostedzone/Id/rrset/ HTTP/1.1
         <Comment>string</Comment>
     </ChangeBatch>
 </ChangeResourceRecordSetsRequest>
+```
+
+- Using JavaScript SDK: https://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/Route53.html#changeResourceRecordSets-property
+```javascript
+ var params = {
+  ChangeBatch: {
+   Changes: [
+      {
+     Action: "CREATE", 
+     ResourceRecordSet: {
+      Name: "example.com", 
+      ResourceRecords: [
+         {
+        Value: "192.0.2.44"
+       }
+      ], 
+      TTL: 60, 
+      Type: "A"
+     }
+    }
+   ], 
+   Comment: "Web server for example.com"
+  }, 
+  HostedZoneId: "Z3M3LMPEXAMPLE"
+ };
+ route53.changeResourceRecordSets(params, function(err, data) {
+   if (err) console.log(err, err.stack); // an error occurred
+   else     console.log(data);           // successful response
+   /*
+   data = {
+    ChangeInfo: {
+     Comment: "Web server for example.com", 
+     Id: "/change/C2682N5HXP0BZ4", 
+     Status: "PENDING", 
+     SubmittedAt: <Date Representation>
+    }
+   }
+   */
+ });
 ```
 
 ### 2. Confirm the Record
