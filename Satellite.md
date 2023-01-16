@@ -63,3 +63,9 @@ Express is a Nodejs framework used to develop the backend of a web application. 
 - `createError` function that generates unique HTTP Error object using the [http-errors](https://www.npmjs.com/package/http-errors) library
 - Ability to create instance an of ElasticSearch using the `Elastic()` constructor
 - `fetch` function which accepts url and options as arguments to initiate an HTTP request to an endpoint, using `node-fetch`. 
+
+---
+Sources:
+- https://www.npmjs.com/package/@senecacdot/satellite
+- https://www.netsolutions.com/insights/what-is-a-framework-in-programming/#what-are-the-features-of-a-good-framework
+- https://expressjs.com
