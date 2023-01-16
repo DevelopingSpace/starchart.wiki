@@ -63,6 +63,86 @@ This is the route that is configured as a POST binding for after you are logged 
 
 ![image](https://user-images.githubusercontent.com/77400826/212572058-1059a0b3-1c76-4f0c-85b4-0fe7c684dee9.png)
 
+In any case when it works it posts data back to a preconfigured endpoint on Telescope. It sends back the SAML Response in base64 encoded form in the payload, once decrypted it's a readable XML assertion like so:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<samlp:Response xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol" ID="_dc4db0e2-57bb-4b01-b8fd-1b7b444ecc3f" Version="2.0" IssueInstant="2023-01-16T14:32:30.180Z" Destination="https://api.telescope.cdot.systems/v1/auth/login/callback" InResponseTo="_808ba4a2112df99f1409">
+   <Issuer xmlns="urn:oasis:names:tc:SAML:2.0:assertion">https://sts.windows.net/eb34f74a-58e7-4a8b-9e59-433e4c412757/</Issuer>
+   <samlp:Status>
+      <samlp:StatusCode Value="urn:oasis:names:tc:SAML:2.0:status:Success" />
+   </samlp:Status>
+   <Assertion xmlns="urn:oasis:names:tc:SAML:2.0:assertion" ID="_5ffeffda-dbc1-4a3a-8e38-737a77271400" IssueInstant="2023-01-16T14:32:30.180Z" Version="2.0">
+      <Issuer>https://sts.windows.net/eb34f74a-58e7-4a8b-9e59-433e4c412757/</Issuer>
+      <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+         <SignedInfo>
+            <CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" />
+            <SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" />
+            <Reference URI="#_5ffeffda-dbc1-4a3a-8e38-737a77271400">
+               <Transforms>
+                  <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" />
+                  <Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" />
+               </Transforms>
+               <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" />
+               <DigestValue>9aa9rOxkCQPw/C+I4S3tURCHeomfZ2BNzNuw64rNrXI=</DigestValue>
+            </Reference>
+         </SignedInfo>
+         <SignatureValue>j1VrPNq4CDDzeh3k36P7u5LbXD1RCk90Zr1y+csanBCLBIp15zvfOObj+I4/rnRkECbKlCsy9nBuqPEq2DK7/cKs7zWe9Uk4A+3Ef5cZ2JotNlrtL+mqpKG32MBgEzCkGxHV2x5cDYKNBInZibsd5kb5p8F24nTUZxRUuVD7GGWIGPiv5x1/Rk+LsIF0caFuhB64uu5PzHJiyIpODRGCPX7ulx3sJSrkZ/TT3n3v0JG0ncJFPR9paqUOJvvvsFBO5z+SSSB7rDSxFUZquL1mz4xTtBaQD5rUXeHpHlitRMDUjW3BrP8uUloMgHtZdQJbpMdgig91anPbFHOVoPc3jQ==</SignatureValue>
+         <KeyInfo>
+            <X509Data>
+               <X509Certificate>MIIC8DCCAdigAwIBAgIQdkwaL5ZETpxKCS6P5jD5QzANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yMDA0MTMxNTA1NDNaFw0yMzA0MTMxNTA1NDNaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA24egkW+W/T6VR+IckynKqrpWxFUXFhJu4vXQnYgOgVH6BtVoEbdHlZPk/vTCPbnRbS3VBizJzvf3kQ/1OG8Q6bB94sbKW35tGb+k6rNklW1hshPCbgd+7MXT2Ky/ZtfxEY4nicOzyub84/rydQ12im3mZuRKBLjYUsd43xlaZVo40UuyV4PUiJB8a0/9E/MD3LVfQB5Hujk2VVqggQcI3vHuFVaZU2rydVrSmuTRmCkpNyBU3m374S16uD0MPkUllm//En+DKbkTQA8vU7CuiTAIiYTtzIjUTymVdcYLkOjaon4XkFcsx2+Dg31tDKr2Vf13osRvYxp3WARsLCImZQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBcFn7Rw8aGsaRE6Y3+Xlj8PXA35rzyqSA75oLaVzR2+UEU+5c1JVLbBBDw+7giSffNo0mS/OiDG7gtvtM+WTHcCLEAxEkC0gnbCi7sfaadK7Bq5CwP6mrZUgjkyQC8RpuFDGQz8GHyOkKpI8Mg/h4Dd/zUutQDuPFXoHQVowLIFOS2S6xvnQc2INXwZxxP2InhmF9Bf0kv+5KFiGmrHwEFHMTgb3RmVKZSTUUn+HZcBrTnQ6Jw1Peh7ORo+zSVGZlEjkWJdocXwDIbQde5Gh2eegjpyWzS1wfWRsa7cuA4llE6vj8ztivC21ufYu9+dldyLF3Zuib4hwSaZJ7MOaeo</X509Certificate>
+            </X509Data>
+         </KeyInfo>
+      </Signature>
+      <Subject>
+         <NameID Format="urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress">sfrunza@myseneca.ca</NameID>
+         <SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer">
+            <SubjectConfirmationData InResponseTo="_808ba4a2112df99f1409" NotOnOrAfter="2023-01-16T15:32:30.039Z" Recipient="https://api.telescope.cdot.systems/v1/auth/login/callback" />
+         </SubjectConfirmation>
+      </Subject>
+      <Conditions NotBefore="2023-01-16T14:27:30.039Z" NotOnOrAfter="2023-01-16T15:32:30.039Z">
+         <AudienceRestriction>
+            <Audience>https://api.telescope.cdot.systems/v1/auth/sp</Audience>
+         </AudienceRestriction>
+      </Conditions>
+      <AttributeStatement>
+         <Attribute Name="http://schemas.microsoft.com/identity/claims/tenantid">
+            <AttributeValue>eb34f74a-58e7-4a8b-9e59-433e4c412757</AttributeValue>
+         </Attribute>
+         <Attribute Name="http://schemas.microsoft.com/identity/claims/objectidentifier">
+            <AttributeValue>61e8ee88-bd7c-453f-be1d-f11778b7c191</AttributeValue>
+         </Attribute>
+         <Attribute Name="http://schemas.microsoft.com/identity/claims/displayname">
+            <AttributeValue>Stefan Frunza</AttributeValue>
+         </Attribute>
+         <Attribute Name="http://schemas.microsoft.com/identity/claims/identityprovider">
+            <AttributeValue>https://sts.windows.net/eb34f74a-58e7-4a8b-9e59-433e4c412757/</AttributeValue>
+         </Attribute>
+         <Attribute Name="http://schemas.microsoft.com/claims/authnmethodsreferences">
+            <AttributeValue>http://schemas.microsoft.com/ws/2008/06/identity/authenticationmethod/password</AttributeValue>
+         </Attribute>
+         <Attribute Name="http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname">
+            <AttributeValue>Stefan</AttributeValue>
+         </Attribute>
+         <Attribute Name="http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname">
+            <AttributeValue>Frunza</AttributeValue>
+         </Attribute>
+         <Attribute Name="http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress">
+            <AttributeValue>sfrunza@myseneca.ca</AttributeValue>
+         </Attribute>
+         <Attribute Name="http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name">
+            <AttributeValue>sfrunza@myseneca.ca</AttributeValue>
+         </Attribute>
+      </AttributeStatement>
+      <AuthnStatement AuthnInstant="2023-01-16T14:32:27.495Z" SessionIndex="_5ffeffda-dbc1-4a3a-8e38-737a77271400">
+         <AuthnContext>
+            <AuthnContextClassRef>urn:oasis:names:tc:SAML:2.0:ac:classes:Password</AuthnContextClassRef>
+         </AuthnContext>
+      </AuthnStatement>
+   </Assertion>
+</samlp:Response>
+```
+
 The SAML authentication is done, however as an aside if it is successful Telescope will authorize you by making a JWT for you and passing it to the front end so that you can use it in further calls as authorization to access protected routes. The URL you will likely first notice after login will look something like this:
 
 ![image](https://user-images.githubusercontent.com/77400826/212572314-8649457d-83da-4f4d-ae5b-2d7d803d0466.png)
