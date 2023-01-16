@@ -2,12 +2,16 @@
 [Satellite](https://www.npmjs.com/package/@senecacdot/satellite) is a Microservice Framework utilized by the [Telescope project](https://github.com/Seneca-CDOT/telescope) that helps creates an [Express](https://github.com/expressjs/express) server, with many components preconfigured. Furthermore, Satellite has built-in support for node modules such as [cors](https://www.npmjs.com/package/cors) and [Helmet](https://www.npmjs.com/package/helmet), with default settings, eliminating the need for manual installation and configuration.     
 
 ## Table of Contents
+- [About Microservices](#About-Microservice)
 - [Installation and Configuration](#Installation-and-configuration)
 - [Basic Usage](#Basic-Usage)
 - [Express vs. Satellite](#Express-vs-Satellite)
 - [Key Features](#Key-Features)
 
-## Installation and Configuration
+### About Microservices
+Microservices is an approach to developing software in such a manner that it is composed of small independent services that communicate with an API. Telescope is an example of software using microservices. The projects we work on in other WEB courses utilize monolithic architectures, as all the processes are tightly coupled and run as a single service. Microservices architecture is easy to scale, deploy, and update. 
+
+### Installation and Configuration
 Satellite can be installed as a dependency in a Nodejs project using the following `npm` command:
 
 ```bash
@@ -69,3 +73,4 @@ Sources:
 - https://www.npmjs.com/package/@senecacdot/satellite
 - https://www.netsolutions.com/insights/what-is-a-framework-in-programming/#what-are-the-features-of-a-good-framework
 - https://expressjs.com
+- https://aws.amazon.com/microservices/
