@@ -92,6 +92,25 @@ This will take you to the **"Create hosted zone"** page, where you will need to 
 After clicking on the **"Create hosted zone"** button, you will be taken to a similar page as below, and will be given a list of 4 nameservers.
 
 ![Create hosted zone](https://i.imgur.com/OIQHOhK.png)
+
+- Using API: https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateHostedZone.html 
+```xml
+POST /2013-04-01/hostedzone HTTP/1.1
+<?xml version="1.0" encoding="UTF-8"?>
+<CreateHostedZoneRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
+    <CallerReference>string</CallerReference>
+    <DelegationSetId>string</DelegationSetId>
+    <HostedZoneConfig>
+        <Comment>string</Comment>
+        <PrivateZone>boolean</PrivateZone>
+    </HostedZoneConfig>
+    <Name>stirng</Name>
+    <VPC>
+        <VPCId>string</VPCId>
+        <VPCRegion>string</VPCRegion>
+    </VPC>
+</CreateHostedZoneRequest>
+```
 ​
 ### 2. Update the Nameservers (via your domain registrar)
 Now that we have the nameservers, we need to update the nameservers for our domain `bytechlabs.com` to the ones provided by Route53. The process of updating the nameservers will vary depending on the domain registrar you are using. In my case, I am using Namecheap, so I will show you how to update the nameservers for Namecheap.
@@ -122,6 +141,54 @@ Fill in the details, and click on the **"Create Record"** button. This will crea
 
 **Note:** All domain names and values in Route53 are stored as lowercase characters (So if you want to redirect to https://www.youtube.com/watch?v=dQw4w9WgXcQ, you will have to specify the uppercase characters using their 3-digit octal code available here, [more info here.](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DomainNameFormat.html#:~:text=domain%20names.-,Formatting%20domain%20names%20for%20hosted%20zones%20and%20records,-For%20hosted%20zones))
 ​
+
+- Using API: https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html
+```xml
+POST /2013-04-01/hostedzone/Id/rrset/ HTTP/1.1
+<?xml version="1.0" encoding="UTF-8"?>
+<ChangeResourceRecordSetsRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
+    <ChangeBatch>
+        <Changes>
+            <Change>
+                <Action>string</Action>
+                <ResourceRecordSet>
+                    <AliasTaget>
+                        <DNSName>string</DNSName>
+                        <EvaluateTargetHealth>boolean</EvaluateTargetHealth>
+                        <HostedZoneId>string</HostedZoneId>
+                    </AliasTaget>
+                    <CidrRoutingconfig>
+                        <CollectionId>string</CollectionId>
+                        <LocationName>string</LocationName>
+                    </CidrRoutingconfig>
+                    <Failover>string</Failover>
+                    <GeoLocation>
+                        <ContinentCode>string</ContinentCode>
+                        <CountryCode>string</CountryCode>
+                        <SubdivisionCode>string</SubdivisionCode>
+                    </GeoLocation>
+                    <HealthCheckId>string</HealthCheckId>
+                    <MultiValueAnswer>boolean</MultiValueAnswer>
+                    <Name>string</Name>
+                    <Region>string</Region>
+                    <ResourceRecords>
+                        <ResourceRecord>
+                            <Value>string</Value>
+                        </ResourceRecord>
+                    </ResourceRecords>
+                    <SetIdentifier>string</SetIdentifier>
+                    <TrafficPolicyInstanceId>string</TrafficPolicyInstanceId>
+                    <TTL>long</TTL>       
+                    <Type>string</Type>       
+                    <Weight>long</Weight>       
+                </ResourceRecordSet>
+            </Change>
+        </Changes>
+        <Comment>string</Comment>
+    </ChangeBatch>
+</ChangeResourceRecordSetsRequest>
+```
+
 ### 2. Confirm the Record
 Now, if you visit `seneca.bytechlabs.com`, you will be redirected to `myseneca.ca`. To confirm the DNS record is working, you can use the `dig` command or use a website like [MXToolbox](https://mxtoolbox.com/SuperTool.aspx).
 ![MXToolBox](https://i.imgur.com/kXpI3LP.png)
