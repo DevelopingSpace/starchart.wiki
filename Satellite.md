@@ -56,4 +56,10 @@ Express is a Nodejs framework used to develop the backend of a web application. 
 - Optional `hooks` such as `beforeParsers` and `beforeRouter` that grant access to the `app` object during creation but prior to adding the hooks
 - Ability to specify optional `router` in stead of default one created automatically by Satellite
 - Ability to specify an optional `credentials` object with `key` and `cert` values without having to require `https`
-- Middleware functions such as `isAuthenticated` and `isAuthorized` to help with `routes`
+- `middleware` functions such as `isAuthenticated` and `isAuthorized` to help with `routes`
+- `logger` based on [Pino](https://getpino.io/#/) to output log messages with context
+- `hash` function, which returns a 10-character-long hash for the value provided
+- `createServiceToken` function that generates a short-lived access token with the "service" role
+- `createError` function that generates unique HTTP Error object using the [http-errors](https://www.npmjs.com/package/http-errors) library
+- Ability to create instance an of ElasticSearch using the `Elastic()` constructor
+- `fetch` function which accepts url and options as arguments to initiate an HTTP request to an endpoint, using `node-fetch`. 
