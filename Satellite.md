@@ -15,5 +15,43 @@ To use Satellite, the following JWT verification-specific environment variables 
 | `JWT_AUDIENCE`  | the audience (aud) claim expected in JWT token verification  |
 | `JWT_ISSUER`  | the issuer (iss) claim expected in JWT token verification |
 
-## Features
-WIP
+## Example Usage
+- [Basic Usage](#Basic-Usage)
+- [Contructor Options](#Constructor-Options)
+- [Middleware](#Middleware)
+- [Logger](#Logger)
+- [Hash](#Hash)
+- [Create Service Token](#Create-Service-Token)
+- [Create Error](#Create-Error)
+- [fetch](#fetch)
+
+### Basic Usage
+```javascript
+// index.js
+
+// import the Satellite constructor and preconfigured logger
+const { Satellite, logger } = require('@senecacdot/satellite');
+
+// defining the microservice
+const service = new Satellite();
+
+const HTTP_PORT = process.env.PORT || 8000;
+
+// adding a route
+service.router.get('/home', (req, res) => {
+    res.json({ message: 'Hello from Home route'});
+});
+
+// run service on specified port:
+service.start(HTTP_PORT, () => {
+    logger.info(`Satellite microservice running on port: ${HTTP_PORT}`);
+});
+```
+
+### Constructor Options
+### Middleware
+### Logger
+### Hash
+### Create Service Token
+### Create Error
+### fetch
