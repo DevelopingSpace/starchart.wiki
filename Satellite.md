@@ -38,15 +38,19 @@ const service = new Satellite();
 const HTTP_PORT = process.env.PORT || 8000;
 
 // adding a route
-service.router.get('/home', (req, res) => {
+service.router.get('/', (req, res) => {
     res.json({ message: 'Hello from Home route'});
 });
 
-// run service on specified port:
+// run service on the specified port:
 service.start(HTTP_PORT, () => {
     logger.info(`Satellite microservice running on port: ${HTTP_PORT}`);
 });
 ```
+#### Output
+<img width="901" alt="terminal output" src="https://user-images.githubusercontent.com/50856799/212576387-39428b64-5b33-40f4-86bc-89ca48894b87.png">
+<img width="1343" alt="browser output" src="https://user-images.githubusercontent.com/50856799/212576398-7a126f53-99c5-426b-864d-83d42a8e3dfa.png">
+
 
 ### Constructor Options
 ### Middleware
