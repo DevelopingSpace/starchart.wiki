@@ -4,7 +4,8 @@
 ## Table of Contents
 - [Installation and Configuration](#Installation-and-configuration)
 - [Basic Usage](#Basic-Usage)
-- [Express vs. Satellite]()
+- [Express vs. Satellite](#Express-vs-Satellite)
+- [Key Features](#Key-Features)
 
 ## Installation and Configuration
 Satellite can be installed as a dependency in a Nodejs project using the following `npm` command:
@@ -49,3 +50,10 @@ service.start(HTTP_PORT, () => {
 
 ### Express vs. Satellite
 Express is a Nodejs framework used to develop the backend of a web application. Being a Nodejs *framework* means Express is a customized version of Nodejs with preconfigured components to speed up development. On the other hand, Satellite is a microservice framework, running Express under the hood to create a server with many settings enabled, requiring minimal configuration from the developers.  
+
+### Key Features
+- Satellite offers built-in support for `cors` and `helmet`, turned on by default
+- Optional `hooks` such as `beforeParsers` and `beforeRouter` that grant access to the `app` object during creation but prior to adding the hooks
+- Ability to specify optional `router` in stead of default one created automatically by Satellite
+- Ability to specify an optional `credentials` object with `key` and `cert` values without having to require `https`
+- Middleware functions such as `isAuthenticated` and `isAuthorized` to help with `routes`
