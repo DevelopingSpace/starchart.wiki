@@ -44,5 +44,28 @@ test.beforeEach(async ({ page }) => {
 _Note:_ It is also possible to specify a base URL to be used for all tests in the configuration file (`playwright.config.js`) with the `baseURL` option. More details about configuration can be found [here](https://playwright.dev/docs/test-configuration#global-configuration).
 
 # Codegen
+Codegen is provided with playwright and allows auto generation of tests based on browser inputs. Once you have a local dev instance of your app running, you can use `npx playwright codegen URL` to generate tests for actions on the page specified by the URL.  
+In the following example with an extremely basic form, localhost:3000 was used:  
+`npx playwright codegen localhost:3000`
+
+<img width="1080" alt="after running codegen command" src="https://user-images.githubusercontent.com/67077705/212674826-5042daff-3013-44e0-8880-a14b4e3664c5.png">
+
+The URL specified is opened in an incognito window with the playwright inspector. The playwright inspector allows the recording of actions and outputs the generated code. Typing `Test` in the description field and clicking `Save` resulted in the following code:  
+ 
+<img width="500" alt="image" src="https://user-images.githubusercontent.com/67077705/212676023-eb9d483a-926c-4643-b527-183a0f310236.png">
+
+In addition the `Pick Locator` button allows you to select any element on the page and get a selector for it.
+
+## Additional options
+Codegen also provides additional options such as emulating different screen sizes and devices as well as saving cookies and localstorage between tests to eliminate the need to login. More information can be found [here](https://playwright.dev/docs/codegen).
+
+# Test Reports
+Playwright has [multiple reporters](https://playwright.dev/docs/test-reporters) that generate reports in different formats, including an HTML Reporter.  
+The HTML Reporter generates a folder containing the reports. This page can be served as a web page.  
 
 # Trace Viewer
+Trace Viewer allows viewing of test run traces, which helps in visualizing actions in tests.  
+By default, traces are recorded on the 1st rerun of a test. Thus, is a test fails, the next time it is retired will generate a trace.
+
+Traces can be viewed by opening the HTML Report for a failed test under the `Traces` tab. Viewing a trace shows a timeline view of how the test run went.  
+More information can be found [here](https://playwright.dev/docs/trace-viewer).
