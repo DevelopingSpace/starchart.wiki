@@ -71,18 +71,18 @@ Here we see that we have one manager node (i.e., the Leader), and one non-manage
 
 ### Running a Container on a Swarm
 
-When you want to run a container on the swarm, we first need to create a **service**:
+When you want to run a container on the swarm, we first need to create a **service** using [`docker service create`](https://docs.docker.com/engine/reference/commandline/service_create/):
 
 ```sh
 # Needs to be run as root/sudo
-$ sudo docker service create --name web nginx:latest
+$ sudo docker service create --name web --publish 8080: 80 nginx:latest
 y7uv8fqc800xi184rctjxtyjt
 overall progress: 1 out of 1 tasks 
 1/1: running   
 verify: Service converged
 ```
 
-Here we are creating a new **service** in the swarm named **web**.  Our web service uses the nginx web server image and the `latest` tagged image.  Running the command above causes docker to **pull** the `nginx:latest` image (if it doesn't already exist) and create a new container in the cluster on a free node.
+Here we are creating a new **service** in the swarm named **web**, which will map port `80` within the container to port `8080` in the host (i.e., swarm).  Our web service uses the nginx web server image and the `latest` tagged image.  Running the command above causes docker to **pull** the `nginx:latest` image (if it doesn't already exist) and create a new container in the cluster on a free node.
 
 We can discover where this container is running using `docker service ps <service-name>`:
 
