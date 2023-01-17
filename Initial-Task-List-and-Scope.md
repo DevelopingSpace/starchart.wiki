@@ -55,12 +55,18 @@ This list needs to be turned into Issues and, very quickly, this list should bec
     - Write unit test for querying the state of a record with AWS against a mock route53 container
 - Domains should expire after a configurable (i.e., env var) amount of time.  Default to 6 months.
 - Send an email before a domain is going to expire so users can log in and renew.  Amount of time should be configurable (i.e., env var)
+- Deal with, and write tests for, various rate limiting issues with Route53
 
 ### Certs
 
 - Provide detailed info page showing how to use certificate we generate (i.e., DNS Challenge)
 - Provide detailed info page showing how to setup an HTTP Challenge to auto-renew a certificate we don't generate, but uses one of our domains
-- Provide
+- Provide a way to generate a wildcard cert for the user's top-level subdomain.  The DNS for the subdomain must be active in Route53 first
+- Provide a way to get the existing cert + private key after it has been created (e.g., 1 month later when they have forgotten)
+- Provide a way to renew an existing cert
+- Provide a way to revoke an existing cert
+- Send notifications to users before certs will expire.  Time before expiry should be configurable (i.e., env var)
+- Deal with, and write tests for, various rate limiting issues with Let's Encrypt
 
 ### Development
 
@@ -68,6 +74,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Configure MySQL container
 - Configure [Moto](http://docs.getmoto.org/en/latest/) for [mock Route53](http://docs.getmoto.org/en/latest/docs/services/route53.html?highlight=route53) container.  See http://docs.getmoto.org/en/latest/docs/server_mode.html#run-using-docker
 - Configure a mock SAML IdP container.  We could follow the same strategy as Telescope: use the [test-saml-idp](https://github.com/Seneca-CDOT/telescope/blob/master/docker/development.yml#L36-L49) container, [configure it](https://github.com/Seneca-CDOT/telescope/blob/master/config/saml20-idp-hosted.php), and specify [users](https://github.com/Seneca-CDOT/telescope/blob/master/config/simplesamlphp-users.php).  Or there might be a better solution?
+- Configure mock SMTP container for testing sending email messages.  Could use https://github.com/rnwood/smtp4dev or https://greenmail-mail-test.github.io/greenmail/, etc.
 
 ### Testing
 
