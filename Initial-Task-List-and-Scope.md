@@ -34,6 +34,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Consider swapping [Remix's Express server](https://github.com/remix-run/blues-stack/blob/main/server.ts) for [Satellite](https://www.npmjs.com/package/@senecacdot/satellite).  This may require some [tweaks to Satellite](https://github.com/Seneca-CDOT/telescope/tree/master/src/satellite) to make it usable outside of Telescope.  We might also decide to port a bunch of best-practices from Satellite over to the `server.ts` code used in Remix instead (i.e., to not bother pulling in unnecessary dependencies like elastic, redis, etc).
 - Use Satellite's logger (Pino)
 - Use server-side cookie based sessions to simplify scaling in production. See https://remix.run/docs/en/v1/utils/sessions
+- Include healthcheck route, which can be used in Docker to figure out if the server is OK
 
 ### Data
 
