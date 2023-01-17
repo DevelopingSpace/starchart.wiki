@@ -47,6 +47,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Use [Samlify](https://samlify.js.org/#/) with Remix to do SAML2 auth.  See https://github.com/christopherpickering/remix-saml-authentication and https://github.com/remix-run/examples/pull/130
 - Figure out solution for user vs. admin (possibly using extra security group info in SAML response from Seneca, or maybe via extra column in users database table).
 - Write code to properly format a username for use in DNS.  For example: remove a `.`.  Write tests for this.
+- We need to be able to configure our backend to talk to Seneca's SSO IdP.  Learn from how we do it in Telescope.
 
 ### Notifications
 
@@ -81,6 +82,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 ### Development
 
+- Adopt an "it should be simple to get this app running locally" philosophy.  When we make choices, make sure that we don't add complexity that's hard to manage.  Automate and simplify.
 - Use docker compose to create the necessary services locally and in CI/CD
 - Configure MySQL container
 - Configure [Moto](http://docs.getmoto.org/en/latest/) for [mock Route53](http://docs.getmoto.org/en/latest/docs/services/route53.html?highlight=route53) container.  See http://docs.getmoto.org/en/latest/docs/server_mode.html#run-using-docker
@@ -92,12 +94,14 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 ### Testing
 
+- Adopt an aggressive testing philosophy.  When you review new code, always ask "how will we test this?" and "where are the tests?"  If we don't have tests, we can't trust the code, and should be skeptical.  NOTE: tests don't always need to happen first or at the same time; but there needs to be a plan to add them.
 - Use Jest for unit testing.  See also https://sergiodxa.com/articles/test-remix-loaders-and-actions for Remix specific bits on loaders, etc.
 - Use Playwright for e2e testing
 - Use GitHub Actions for CI to check eslint, prettier, unit tests, e2e tests, etc.
 
 ### Deploy
 
+- Adopt a deploy-first mentality: if it's hard to deploy, we won't do it, therefore we won't be able to test it for real.  Focus on making things easy to deploy.
 - Dockerize the Remix Web App/Server
 - Use GitHub Actions to publish image on every push to `main` and `tag`.  Could use CDOT's private registry or some public one?
 - Use GitHub Actions for CD to deploy to staging server
@@ -109,6 +113,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 ### Docs
 
+- Adopt a "docs matter" philosophy.  We want this project to succeed long term, even when all of the current devs have moved on.  To do that, we have to capture our knowledge in docs.  When people make big changes, always ask "do we need to update or add docs for this?" and "where are the docs?"  Docs can come later vs. at the same time, but it needs to be included in our planning.
 - Start to organize our documentation in the Wiki so it's going to be easy for new devs to join us later on (proper links between docs, hierarchy)
 - Create a `CONTRIBUTING.md` to help new devs get involved.  Keep it updated
 - Create and maintain our `README.md` to help people understand what the project is, now to use it, etc.
