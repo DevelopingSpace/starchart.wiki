@@ -30,10 +30,11 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 - Swap [Remix's Express server](https://github.com/remix-run/blues-stack/blob/main/server.ts) for [Satellite](https://www.npmjs.com/package/@senecacdot/satellite).  This may require some [tweaks to Satellite](https://github.com/Seneca-CDOT/telescope/tree/master/src/satellite) to make it usable outside of Telescope
 - Use Satellite's logger (Pino)
+- Use server-side cookie based sessions to simplify scaling in production. See https://remix.run/docs/en/v1/utils/sessions
 
 ### Data
 
-- Create an initial Prisma schema for MySQL
+- Create an initial [Prisma](https://www.prisma.io/docs) [schema for MySQL](https://www.prisma.io/docs/concepts/database-connectors/mysql).  See also https://www.prisma.io/docs/concepts/components/prisma-schema
     - User data from SAML response (username, email, name, etc)
     - Subdomains for a user (username, subdomain, description, ports list, course, date created, when it expires)
     - Certificates for a user (username, subject, certificate in PEM format, private key in PEM format encrypted, when it's valid from/to)
