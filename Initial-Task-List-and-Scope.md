@@ -31,7 +31,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 ### Server
 
-- Swap [Remix's Express server](https://github.com/remix-run/blues-stack/blob/main/server.ts) for [Satellite](https://www.npmjs.com/package/@senecacdot/satellite).  This may require some [tweaks to Satellite](https://github.com/Seneca-CDOT/telescope/tree/master/src/satellite) to make it usable outside of Telescope
+- Consider swapping [Remix's Express server](https://github.com/remix-run/blues-stack/blob/main/server.ts) for [Satellite](https://www.npmjs.com/package/@senecacdot/satellite).  This may require some [tweaks to Satellite](https://github.com/Seneca-CDOT/telescope/tree/master/src/satellite) to make it usable outside of Telescope.  We might also decide to port a bunch of best-practices from Satellite over to the `server.ts` code used in Remix instead (i.e., to not bother pulling in unnecessary dependencies like elastic, redis, etc).
 - Use Satellite's logger (Pino)
 - Use server-side cookie based sessions to simplify scaling in production. See https://remix.run/docs/en/v1/utils/sessions
 
@@ -116,6 +116,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Figure out a name for the service (i.e., {name}.senecacollege.ca prod and {name}-dev.senecacollege.ca staging).  Starchart is our technology name, but we need a product/service name that the Seneca community will use.
 - Deal with log rotation so we don't fill-up the staging/prod disk.
 - Don't log more than necessary in production (e.g., errors)
+- Figure out how we're going to do HTTPS in staging/production: does Seneca handle this, or do we need to?
 
 ### Docs
 
