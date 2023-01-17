@@ -31,12 +31,21 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Swap [Remix's Express server](https://github.com/remix-run/blues-stack/blob/main/server.ts) for [Satellite](https://www.npmjs.com/package/@senecacdot/satellite).  This may require some [tweaks to Satellite](https://github.com/Seneca-CDOT/telescope/tree/master/src/satellite) to make it usable outside of Telescope
 - Use Satellite's logger (Pino)
 
+### Data
+
+- Create an initial Prisma schema for MySQL
+    - User data from SAML response (username, email, name, etc)
+    - Subdomains for a user (username, subdomain, description, ports list, course, date created, when it expires)
+    - Certificates for a user (username, subject, certificate in PEM format, private key in PEM format encrypted, when it's valid from/to)
+- Figure out how to use MySQL via docker compose in development
+- Figure out the best way to encrypt private keys for secure storage in the database
+- Domain records should include a Description of how it is being used, Port numbers, Course code (if any)
+
 ### Auth
 
 - Use [Samlify](https://samlify.js.org/#/) with Remix to do SAML2 auth.  See https://github.com/christopherpickering/remix-saml-authentication and https://github.com/remix-run/examples/pull/130
 - Figure out solution for user vs. admin (possibly using extra security group info in SAML response from Seneca, or maybe via extra column in users database table).
 - Write code to properly format a username for use in DNS.  For example: remove a `.`.  Write tests for this.
-
 
 ### Notifications
 
@@ -93,13 +102,3 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Explore use of SolarWinds APM for integration with Seneca monitoring infrastructure.  See https://github.com/solarwindscloud/solarwinds-bindings-node.  Need to confirm with ITS if they want.
 - Create top-level, static web page for senecastudent.ca that explains what all subdomains on the server are for, give contact info, etc.  Could redirect to this page.
 - Figure out a name for the service (i.e., {name}.senecacollege.ca prod and {name}-dev.senecacollege.ca staging).  Starchart is our technology name, but we need a product/service name that the Seneca community will use.
-
-### Data
-
-- Create an initial Prisma schema for MySQL
-    - User data from SAML response (username, email, name, etc)
-    - Subdomains for a user (username, subdomain, description, ports list, course, date created, when it expires)
-    - Certificates for a user (username, subject, certificate in PEM format, private key in PEM format encrypted, when it's valid from/to)
-- Figure out how to use MySQL via docker compose in development
-- Figure out the best way to encrypt private keys for secure storage in the database
-- Domain records should include a Description of how it is being used, Port numbers, Course code (if any)
