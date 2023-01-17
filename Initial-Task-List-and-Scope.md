@@ -85,6 +85,9 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Configure [Moto](http://docs.getmoto.org/en/latest/) for [mock Route53](http://docs.getmoto.org/en/latest/docs/services/route53.html?highlight=route53) container.  See http://docs.getmoto.org/en/latest/docs/server_mode.html#run-using-docker
 - Configure a mock SAML IdP container.  We could follow the same strategy as Telescope: use the [test-saml-idp](https://github.com/Seneca-CDOT/telescope/blob/master/docker/development.yml#L36-L49) container, [configure it](https://github.com/Seneca-CDOT/telescope/blob/master/config/saml20-idp-hosted.php), and specify [users](https://github.com/Seneca-CDOT/telescope/blob/master/config/simplesamlphp-users.php).  Or there might be a better solution?
 - Configure mock SMTP container for testing sending email messages.  Could use https://github.com/rnwood/smtp4dev or https://greenmail-mail-test.github.io/greenmail/, etc.
+- Configure mock Let's Encrypt container for testing certs locally and in CI/CD.  We can use https://github.com/letsencrypt/pebble
+- Use Husky git hooks to automatically run prettier and enforce our formatting on every commit.  See [how we do it in Telescope](https://github.com/Seneca-CDOT/telescope/tree/master/.husky)
+- Configure VSCode settings for prettier, eslint, extensions, etc.  Build on [what we do in Telescope](https://github.com/Seneca-CDOT/telescope/tree/master/.vscode)
 
 ### Testing
 
@@ -102,3 +105,10 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Explore use of SolarWinds APM for integration with Seneca monitoring infrastructure.  See https://github.com/solarwindscloud/solarwinds-bindings-node.  Need to confirm with ITS if they want.
 - Create top-level, static web page for senecastudent.ca that explains what all subdomains on the server are for, give contact info, etc.  Could redirect to this page.
 - Figure out a name for the service (i.e., {name}.senecacollege.ca prod and {name}-dev.senecacollege.ca staging).  Starchart is our technology name, but we need a product/service name that the Seneca community will use.
+
+### Docs
+
+- Start to organize our documentation in the Wiki so it's going to be easy for new devs to join us later on (proper links between docs, hierarchy)
+- Create a `CONTRIBUTING.md` to help new devs get involved.  Keep it updated
+- Create and maintain our `README.md` to help people understand what the project is, now to use it, etc.
+- Create docs for deploying and maintaining the servers in staging and production
