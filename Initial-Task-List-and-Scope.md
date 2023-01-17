@@ -8,10 +8,13 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 ### Web
 
+- We'll need some page designs very quickly.  Start looking at existing DNS/Cert UIs (e.g., AWS, CloudFlare, Azure, Google Cloud, Namecheap, etc).  How do they solve this UX?  Learn from them, and let's not waste time inventing new UI.
 - Use the [Remix Blue Stack](https://github.com/remix-run/blues-stack) as a basis for our initial setup.  It does most of what we need, and we'll swap out or remove some pieces later on
 - Setup [Chakra UI with Remix](https://chakra-ui.com/getting-started/remix-guide).  See also the [Chakra UI Remix Example](https://github.com/remix-run/examples/tree/main/chakra-ui)
+- Use ChakraUI for all our [components](https://chakra-ui.com/docs/components) vs. creating our own
 - Use `colorScheme='red'` for ChakraUI components to match Seneca's red colour theme, see https://chakra-ui.com/docs/components/button/usage#usage 
 - Landing page with a way to login
+- All other pages should require a user to be authenticated
 - User Dashboard page with a way to create or manage subdomains and certificates
     - User can create new subdomains (A, AAAA, CNAME)
     - User can view existing subdomains
@@ -98,6 +101,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Use Jest for unit testing.  See also https://sergiodxa.com/articles/test-remix-loaders-and-actions for Remix specific bits on loaders, etc.
 - Use Playwright for e2e testing
 - Use GitHub Actions for CI to check eslint, prettier, unit tests, e2e tests, etc.
+- Add test coverage info so we know how we're doing
 
 ### Deploy
 
@@ -110,6 +114,8 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Explore use of SolarWinds APM for integration with Seneca monitoring infrastructure.  See https://github.com/solarwindscloud/solarwinds-bindings-node.  Need to confirm with ITS if they want.
 - Create top-level, static web page for senecastudent.ca that explains what all subdomains on the server are for, give contact info, etc.  Could redirect to this page.
 - Figure out a name for the service (i.e., {name}.senecacollege.ca prod and {name}-dev.senecacollege.ca staging).  Starchart is our technology name, but we need a product/service name that the Seneca community will use.
+- Deal with log rotation so we don't fill-up the staging/prod disk.
+- Don't log more than necessary in production (e.g., errors)
 
 ### Docs
 
