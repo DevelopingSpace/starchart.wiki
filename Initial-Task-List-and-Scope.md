@@ -24,6 +24,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
     - User can revoke wildcard certificate
     - User can renew wildcard certificate    
 - Admin Dashboard with overall stats (e.g., how many users, subdomains, certs) and a way to query/filter/view/modify all user data
+- Include link to Seneca's Acceptable Use Policy (e.g., can't use submdomains/certs for commercial use, etc)
 
 ### Server
 
@@ -84,9 +85,14 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 ### Deploy
 
+- Dockerize the Remix Web App/Server
+- Use GitHub Actions to publish image on every push to `main` and `tag`.  Could use CDOT's private registry or some public one?
 - Use GitHub Actions for CD to deploy to staging server
 - Use [docker swarm](https://docs.docker.com/engine/swarm/) for staging and production deployments
 - Use webhooks (e.g., https://github.com/adnanh/webhook) to trigger updates on staging and production from CD
+- Explore use of SolarWinds APM for integration with Seneca monitoring infrastructure.  See https://github.com/solarwindscloud/solarwinds-bindings-node.  Need to confirm with ITS if they want.
+- Create top-level, static web page for senecastudent.ca that explains what all subdomains on the server are for, give contact info, etc.  Could redirect to this page.
+- Figure out a name for the service (i.e., {name}.senecacollege.ca prod and {name}-dev.senecacollege.ca staging).  Starchart is our technology name, but we need a product/service name that the Seneca community will use.
 
 ### Data
 
