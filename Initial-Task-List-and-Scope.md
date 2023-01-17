@@ -10,6 +10,20 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 - Use the [Remix Blue Stack](https://github.com/remix-run/blues-stack) as a basis for our initial setup.  It does most of what we need, and we'll swap out or remove some pieces later on
 - Setup [Chakra UI with Remix](https://chakra-ui.com/getting-started/remix-guide).  See also the [Chakra UI Remix Example](https://github.com/remix-run/examples/tree/main/chakra-ui)
+- Use `colorScheme='red'` for ChakraUI components to match Seneca's red colour theme, see https://chakra-ui.com/docs/components/button/usage#usage 
+- Landing page with a way to login
+- User Dashboard page with a way to create or manage subdomains and certificates
+    - User can create new subdomains (A, AAAA, CNAME)
+    - User can view existing subdomains
+    - User can update existing subdomains
+    - User can delete existing subdomains
+    - User can renew a subdomain for an additional period of time (e.g., add another 6 months)
+    - User can create a wildcard certificate
+    - User can view wildcard certificate and private key
+    - User can get instructions on how to use the certificate
+    - User can revoke wildcard certificate
+    - User can renew wildcard certificate    
+- Admin Dashboard with overall stats (e.g., how many users, subdomains, certs) and a way to query/filter/view/modify all user data
 
 ### Server
 
@@ -20,10 +34,18 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 - Use [Samlify](https://samlify.js.org/#/) with Remix to do SAML2 auth.  See https://github.com/christopherpickering/remix-saml-authentication and https://github.com/remix-run/examples/pull/130
 - Figure out solution for user vs. admin (possibly using extra security group info in SAML response from Seneca, or maybe via extra column in users database table).
-- 
+- Write code to properly format a username for use in DNS.  For example: remove a `.`.  Write tests for this.
+
+
+### Notifications
+
+- Use [nodemailer](https://www.npmjs.com/package/nodemailer) to send email notifications to users.  For example, when a domain or certificate is going to expire and should be renewed.
+- Configure nodemailer to use an OAuth-based email account on staging and production 
 
 ### DNS
 
+- Enforce a configurable (i.e., env var) limit on the number of subdomains each user can create.  Write tests to make sure this works.
+- Decide if we should detect and ban "bad words" in domain names (e.g., use something like https://github.com/web-mech/badwords) 
 - Configure AWS JS SDK v3 to use our IAM User's credentials and Region in dev/staging/production
 - Configure the [Route53 client](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/clients/client-route-53/) to use our Hosted Zone ID (i.e., get it from the environment)
 - Create a "dns" module that we can use on the server-side (e.g., `app/lib/dns.server.ts` or something) to work with DNS records in various parts of the app.  Specifically, it will need to:
@@ -31,8 +53,14 @@ This list needs to be turned into Issues and, very quickly, this list should bec
     - Write unit tests for creating, updating, and deleting resource records against a mock route53 container
     - Use the [GetChangeCommand](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/clients/client-route-53/classes/getchangecommand.html) to determine when DNS records have been propagated (i.e., are ready to be used vs just requested).
     - Write unit test for querying the state of a record with AWS against a mock route53 container
+- Domains should expire after a configurable (i.e., env var) amount of time.  Default to 6 months.
+- Send an email before a domain is going to expire so users can log in and renew.  Amount of time should be configurable (i.e., env var)
 
+### Certs
 
+- Provide detailed info page showing how to use certificate we generate (i.e., DNS Challenge)
+- Provide detailed info page showing how to setup an HTTP Challenge to auto-renew a certificate we don't generate, but uses one of our domains
+- Provide
 
 ### Development
 
@@ -56,5 +84,9 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 ### Data
 
 - Create an initial Prisma schema for MySQL
+    - User data from SAML response (username, email, name, etc)
+    - Subdomains for a user (username, subdomain, description, ports list, course, date created, when it expires)
+    - Certificates for a user (username, subject, certificate in PEM format, private key in PEM format encrypted, when it's valid from/to)
 - Figure out how to use MySQL via docker compose in development
 - Figure out the best way to encrypt private keys for secure storage in the database
+- Domain records should include a Description of how it is being used, Port numbers, Course code (if any)
