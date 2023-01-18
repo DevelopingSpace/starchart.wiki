@@ -9,7 +9,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Category      | Students assigned / interested |
 | ------------- | ------------------------------ |
 | Web           |                                |
-| Server        | Stef                               |
+| Server        | Stef, Taimoor                               |
 | Data          |                                |
 | Auth          | Stefan Frunza                               |
 | Notifications | Taimoor                               |
