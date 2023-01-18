@@ -10,7 +10,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | ------------- | ------------------------------ |
 | Web           |                                |
 | Server        | Stef, Taimoor                               |
-| Data          |                                |
+| Data          | Taimoor                               |
 | Auth          | Stefan Frunza                               |
 | Notifications | Taimoor                               |
 | DNS           |                                |
