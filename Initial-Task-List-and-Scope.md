@@ -12,7 +12,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Server        | Stef                               |
 | Data          |                                |
 | Auth          | Stefan Frunza                               |
-| Notifications |                                |
+| Notifications | Taimoor                               |
 | DNS           |                                |
 | Certs         | Denes Adam Dolhay              |
 | Development   |                                |
