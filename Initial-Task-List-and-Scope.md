@@ -9,16 +9,16 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Category      | Students assigned / interested |
 | ------------- | ------------------------------ |
 | Web           |                                |
-| Server        |                                |
+| Server        | Stef                               |
 | Data          |                                |
-| Auth          |                                |
+| Auth          | Stefan Frunza                               |
 | Notifications |                                |
 | DNS           |                                |
 | Certs         | Denes Adam Dolhay              |
 | Development   |                                |
-| Testing       |                                |
-| Deploy        |                                |
-| Docs          |                                |
+| Testing       | Stef                               |
+| Deploy        | Stef                               |
+| Docs          |                               |
 
 ### Web
 
