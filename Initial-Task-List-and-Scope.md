@@ -35,6 +35,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 - Use Satellite's logger (Pino)
 - Use server-side cookie based sessions to simplify scaling in production. See https://remix.run/docs/en/v1/utils/sessions
 - Include healthcheck route, which can be used in Docker to figure out if the server is OK
+- Figure out the best solution to doing background tasks.  The system needs to send notifications and perform other background tasks like removing domains/certs after they expire.  This shouldn't happen on the main thread.  Many systems that do this (Telescope for example) use a [queue and workers](https://devcenter.heroku.com/articles/node-redis-workers) based on [BullMQ](https://github.com/taskforcesh/bullmq) and [Redis](https://redis.io/).
 
 ### Data
 
