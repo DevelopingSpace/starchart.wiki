@@ -8,15 +8,15 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 | Category      | Students assigned / interested |
 | ------------- | ------------------------------ |
-| Web           | Alex                           |
-| Server        | Stef, Taimoor                  |
+| Web           | Alex, Eakam                    |
+| Server        | Stef, Taimoor, Eakam           |
 | Data          | Taimoor                        |
 | Auth          | Stefan Frunza                  |
 | Notifications | Taimoor                        |
 | DNS           |                                |
 | Certs         | Denes Adam Dolhay              |
 | Development   | Alex                           |
-| Testing       | Stef                           |
+| Testing       | Stef, Eakam                    |
 | Deploy        | Stef                           |
 | Docs          | Alex                           |
 
