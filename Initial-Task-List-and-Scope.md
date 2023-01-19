@@ -6,19 +6,19 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 ## Tasks
 
-| Category      | Students assigned / interested |
-| ------------- | ------------------------------ |
-| Web           | Alex, Eakam                    |
-| Server        | Stef, Taimoor, Eakam           |
-| Data          | Taimoor                        |
-| Auth          | Stefan Frunza                  |
-| Notifications | Taimoor                        |
-| DNS           |                                |
-| Certs         | Denes Adam Dolhay              |
-| Development   | Alex                           |
-| Testing       | Stef, Eakam                    |
-| Deploy        | Stef                           |
-| Docs          | Alex                           |
+| Category      | Interested                     | Assigned          |
+| ------------- | ------------------------------ |-------------------|
+| Web           | Alex, Eakam                    |                   |
+| Server        | Stef, Taimoor, Eakam           |                   |
+| Data          | Taimoor                        |                   |
+| Auth          | Stefan Frunza                  |                   |
+| Notifications | Taimoor                        |                   |
+| DNS           |                                |                   |
+| Certs         | Denes Adam Dolhay              |                   |
+| Development   | Alex                           |                   |
+| Testing       | Stef, Eakam                    |                   |
+| Deploy        | Stef                           |                   |
+| Docs          | Alex                           |                   |
 
 ### Web
 
