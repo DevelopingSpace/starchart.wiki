@@ -8,7 +8,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 | Category      | Interested                     | Assigned          |
 | ------------- | ------------------------------ |-------------------|
-| Web           | Alex, Eakam                    |                   |
+| Web           | Alex, Eakam, Mario             |                   |
 | Server        | Stef, Taimoor, Eakam           |                   |
 | Data          | Taimoor                        |                   |
 | Auth          | Stefan Frunza                  |                   |
