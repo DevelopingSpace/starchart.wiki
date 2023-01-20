@@ -8,12 +8,12 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 | Category      | Interested                     | Assigned          |
 | ------------- | ------------------------------ |-------------------|
-| Web           | Alex, Eakam, Mario             |                   |
+| Web           | Eakam, Mario                   |                   |
 | Server        | Stef, Taimoor, Eakam           |                   |
 | Data          | Taimoor, Chen-Yuan             |                   |
 | Auth          | Stefan Frunza                  |                   |
 | Notifications | Taimoor                        |                   |
-| DNS           |                                |                   |
+| DNS           | Alex                           |                   |
 | Certs         | Denes Adam Dolhay              |                   |
 | Development   | Alex                           |                   |
 | Testing       | Stef, Eakam                    |                   |
