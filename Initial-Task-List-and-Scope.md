@@ -10,7 +10,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | ------------- | ------------------------------ |-------------------|
 | Web           | Alex, Eakam, Mario             |                   |
 | Server        | Stef, Taimoor, Eakam           |                   |
-| Data          | Taimoor                        |                   |
+| Data          | Taimoor, Chen-Yuan             |                   |
 | Auth          | Stefan Frunza                  |                   |
 | Notifications | Taimoor                        |                   |
 | DNS           |                                |                   |
