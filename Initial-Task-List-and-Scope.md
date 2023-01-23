@@ -15,7 +15,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Notifications | Taimoor                        |                   |
 | DNS           | Alex                           |                   |
 | Certs         | Denes Adam Dolhay              |                   |
-| Development   | Alex                           |                   |
+| Development   | Alex, Won                           |                   |
 | Testing       | Stef, Eakam                    |                   |
 | Deploy        | Stef                           |                   |
 | Docs          | Alex                           |                   |
