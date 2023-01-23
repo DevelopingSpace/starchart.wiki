@@ -61,6 +61,26 @@ Meanwhile, an **asynchronous** operation happens separate to the front-end and b
 
 11. Once the DNS change is `INSYNC`, or if there was an error above, the record in the DB for the domain is updated to indicate that the state is now `READY` (or in `ERROR` if there was an error).  Doing so will mean that the next time the front-end polls the back-end for the status of the domain (4. and 5.) the new status will be returned.
 
+### List Domains for User
+
+An **authenticated user** can view a list of their existing domain names via the Remix web app.
+
+```mermaid
+sequenceDiagram
+    Front-End->>Back-End: 1. GET /domains
+    Back-End->>Database: 2. Prisma queries MySQL
+    Database->>Back-End: 3. MySQL results to Prisma
+    Back-End->>Front-End: 4. HTTP 200 with JSON
+```
+
+1. The Remix front-end web app requests the **authenticated** user's domain via a `GET` request to the back-end.
+
+2. The back-end [Remix Loader](https://remix.run/docs/en/v1/route/loader) receives the `GET` request.  [Prisma](https://www.prisma.io/docs) is used to run a [findMany()](https://www.prisma.io/docs/concepts/components/prisma-client/crud#get-all-records) query against the domains model and database table.
+
+3. Domains data is stored for the user in [MySQL](https://www.prisma.io/docs/concepts/database-connectors/mysql).  The domain records include the `username`, so it's easy to query for all records matching a particular user.  The data returned to the back-end from MySQL is made available via a [Prisma Model](https://www.prisma.io/docs/concepts/components/prisma-schema/data-model), so that it can be used in TypeScript.
+
+4. The back-end [Remix Loader](https://remix.run/docs/en/v1/route/loader) returns the `json` necessary to populate the front-end web components with the user's domains.  Each of the domains is decorated such that they can be modifed, deleted, etc. 
+
 ### Delete Domain for User
 
 An **authenticated user** can delete an existing domain name via the Remix web app.  Similar to create/update, this is an **asynchronous operation**
