@@ -13,8 +13,8 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Data          | Taimoor, Chen-Yuan, Mario      |                   |
 | Auth          | Stefan Frunza                  |                   |
 | Notifications | Taimoor                        |                   |
-| DNS           | Alex                           |                   |
-| Certs         | Denes Adam Dolhay              |                   |
+| DNS           | Alex, Won                           |                   |
+| Certs         | Denes Adam Dolhay, Won              |                   |
 | Development   | Alex, Won                           |                   |
 | Testing       | Stef, Eakam                    |                   |
 | Deploy        | Stef                           |                   |
