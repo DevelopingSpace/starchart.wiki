@@ -10,12 +10,12 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | ------------- | ------------------------------ |-------------------|
 | Web           | Eakam, Mario                   |                   |
 | Server        | Stef, Taimoor, Eakam           |                   |
-| Data          | Taimoor, Chen-Yuan, Mario      |                   |
+| Data          | Taimoor, Chen-Yuan             |                   |
 | Auth          | Stefan Frunza                  |                   |
 | Notifications | Taimoor                        |                   |
-| DNS           | Alex, Won                           |                   |
-| Certs         | Denes Adam Dolhay, Won              |                   |
-| Development   | Alex, Won                           |                   |
+| DNS           | Alex, Won                      |                   |
+| Certs         | Denes Adam Dolhay, Won         |                   |
+| Development   | Alex, Won                      |                   |
 | Testing       | Stef, Eakam                    |                   |
 | Deploy        | Stef                           |                   |
 | Docs          | Alex                           |                   |
