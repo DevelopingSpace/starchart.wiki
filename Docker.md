@@ -205,3 +205,85 @@ gl214hm2xbwh   web.2       nginx:1.23   worker2    Running         Running 2 min
 ```
 
 Here the new instances running `nginx1.23` are 'Running` and the old instances running `nginx:1.22` are `Shutdown`.
+
+### Using a Webhook to Update a Service
+
+So far we've done everything manually.  Let's automate the deployment process by using an [HTTP webhook](https://en.wikipedia.org/wiki/Webhook).  We'll simulate using a CI/CD pipeline that needs to trigger a deploy in our cluster via an HTTP request.
+
+To do this, we can use the [webhook](https://github.com/adnanh/webhook) package.  Start by installing it on the manager node:
+
+```sh
+$ sudo apt install webhook
+```
+
+Next, let's add a `deploy.sh` script that will update our `web` service to use a new Docker tag whenever the webhook is called.  We'll expect the `DOCKER_TAG` environment variable to be set with the [appropriate nginx tag](https://hub.docker.com/_/nginx/tags) (e.g., `1.22`, `1.23`, `mainline`, `1-alpine`, etc).
+
+```sh
+#!/bin/sh
+
+echo "Updating web service to use nginx:$DOCKER_TAG..."
+docker service update --quiet --image nginx:$DOCKER_TAG web
+echo "Finished Update."
+```
+
+Next, create a [webhook config file](https://github.com/adnanh/webhook/blob/master/docs/Hook-Definition.md) in either JSON or YAML format.  We'll create `~/hooks.json`:
+
+```json
+[
+    {
+        "id": "deploy",
+        "execute-command": "./deploy.sh",
+        "include-command-output-in-response": true,
+        "pass-environment-to-command": [
+            {
+                "source": "url",
+                "name": "tag",
+                "envname": "DOCKER_TAG"
+            }
+        ]
+    }
+]
+```  
+
+Here we create a new webhook that will be available at `/hooks/deploy` (i.e., using the `id`).  We also pass our `deploy.sh` script as the command to execute, and specify that we want to pass a `tag` value taken from the URL to the command via the `DOCKER_TAG` environment variable.
+
+Start the webhook running on the manger node:
+
+```sh
+$ webhook --hooks hooks.json --verbose --port 9999
+[webhook] 2023/01/24 13:42:13 version 2.8.0 starting
+[webhook] 2023/01/24 13:42:13 setting up os signal watcher
+[webhook] 2023/01/24 13:42:13 attempting to load hooks from hooks.json
+[webhook] 2023/01/24 13:42:13 found 1 hook(s) in file
+[webhook] 2023/01/24 13:42:13 	loaded: deploy
+[webhook] 2023/01/24 13:42:13 serving hooks on http://0.0.0.0:9999/hooks/{id}
+[webhook] 2023/01/24 13:42:13 os signal watcher ready
+```
+
+The webhook is now listening on port `9999` of the manager node.  From outside this node, we can trigger a redeploy and pass it the new image tag to use:
+
+```sh
+$ curl "http://192.168.64.11:9999/hooks/deploy?tag=mainline-alpine"
+Updating web service to use nginx:mainline-alpine...
+web
+Finished Update.
+```
+
+On the manager node, the webhook debug messages also show that it worked:
+
+```sh
+[webhook] 2023/01/24 15:57:38 [8b835b] incoming HTTP GET request from 192.168.64.1:52533
+[webhook] 2023/01/24 15:57:38 [8b835b] deploy got matched
+[webhook] 2023/01/24 15:57:38 [8b835b] error parsing body payload due to unsupported content type header:
+[webhook] 2023/01/24 15:57:38 [8b835b] deploy hook triggered successfully
+[webhook] 2023/01/24 15:57:38 [8b835b] executing ./deploy.sh (./deploy.sh) with arguments ["./deploy.sh"] and environment [DOCKER_TAG=mainline-alpine] using  as cwd
+[webhook] 2023/01/24 15:57:44 [8b835b] command output: Updating web service to use nginx:mainline-alpine...
+web
+Updated.
+
+[webhook] 2023/01/24 15:57:44 [8b835b] finished handling deploy
+[webhook] 2023/01/24 15:57:44 [8b835b] 200 | 66 B | 6.126765977s | 192.168.64.11:9999 | GET /hooks/deploy?tag=mainline-alpine
+```
+
+Before we can use this in production, we need to secure it behind HTTPS and also add a [Hook Rule](https://github.com/adnanh/webhook/blob/master/docs/Hook-Rules.md) to check for a deploy token or meet some other secure criteria.
+
