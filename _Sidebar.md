@@ -1,7 +1,7 @@
 [Home](https://github.com/Seneca-CDOT/starchart/wiki)  
 <hr />  
 
-#### [Winter 2023](https://github.com/Seneca-CDOT/dps911-osd700-winter-2023/wiki) #### 
+### [Winter 2023](https://github.com/Seneca-CDOT/dps911-osd700-winter-2023/wiki) ### 
 [Telescope](https://github.com/Seneca-CDOT/telescope/wiki)  
 
 
