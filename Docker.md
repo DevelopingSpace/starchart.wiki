@@ -38,18 +38,18 @@ $ multipass purge
 
 A swarm has 1 or more **manager** nodes, which are in charge of the cluster, as well as various **worker** nodes, which run the swarm's containers.  We begin by creating our manager node(s), then joining our workers to the manager(s).
 
-Begin by obtaining the IP address of the manager node using `ifconfig` or `ip` or some other Linux command.  For example, suppose our manager node is running at `192.168.1.57`.  If the nodes have multiple IP addresses (e.g., internal vs external networks), you want to choose the internal IP address (i.e., we'll use this to network between the nodes in the swarm).
+Begin by obtaining the IP address of the manager node using `ifconfig` or `ip` or some other Linux command.  For example, suppose our manager node is running at `192.168.64.11`.  If the nodes have multiple IP addresses (e.g., internal vs external networks), you want to choose the internal IP address (i.e., we'll use this to network between the nodes in the swarm).
 
 Once you know the manager's IP address, use it to create the swarm and define the manager node:
 
 ```sh
 # Needs to be run as root/sudo
-$ sudo docker swarm init --advertise-addr 192.168.1.57
+$ sudo docker swarm init --advertise-addr 192.168.64.11
 Swarm initialized: current node (z2kzrlomvm4f05ru94zksw5iu) is now a manager.
 
 To add a worker to this swarm, run the following command:
 
-    docker swarm join --token SWMTKN-1-0pnx5m0x6seoezo5w1ihru2kjuffvmloqmq9uc0tqsx6uigjnt-daiis27rzreqzspzko70kijah 192.168.1.57:2377
+    docker swarm join --token SWMTKN-1-0pnx5m0x6seoezo5w1ihru2kjuffvmloqmq9uc0tqsx6uigjnt-daiis27rzreqzspzko70kijah 192.168.64.11:2377
 
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
 ```
@@ -62,7 +62,7 @@ Once we have our swarm created and manager node joined, we can begin to add our 
 
 ```sh
 # Needs to be run as root/sudo
-$ sudo docker swarm join --token SWMTKN-1-5p759blc640c6akn3x2i36govqpt9oefqhefe877dhgcncglqe-5oj7je1dowj4rsuou3vlvil4r 192.168.1.57:2377
+$ sudo docker swarm join --token SWMTKN-1-5p759blc640c6akn3x2i36govqpt9oefqhefe877dhgcncglqe-5oj7je1dowj4rsuou3vlvil4r 192.168.64.11:2377
 This node joined a swarm as a worker.
 ```
 
@@ -73,13 +73,13 @@ This process can be done immediately, or later on when more worker nodes are nee
 $ sudo docker swarm join-token worker
 To add a worker to this swarm, run the following command:
 
-    docker swarm join --token SWMTKN-1-5p759blc640c6akn3x2i36govqpt9oefqhefe877dhgcncglqe-5oj7je1dowj4rsuou3vlvil4r 192.168.1.57:2377
+    docker swarm join --token SWMTKN-1-5p759blc640c6akn3x2i36govqpt9oefqhefe877dhgcncglqe-5oj7je1dowj4rsuou3vlvil4r 192.168.64.11:2377
 
 # For adding another manager
 $ sudo docker swarm join-token manager
 To add a manager to this swarm, run the following command:
 
-    docker swarm join --token SWMTKN-1-5p759blc640c6akn3x2i36govqpt9oefqhefe877dhgcncglqe-2yyy06e2u9476cisor0yoy3ul 192.168.1.57:2377
+    docker swarm join --token SWMTKN-1-5p759blc640c6akn3x2i36govqpt9oefqhefe877dhgcncglqe-2yyy06e2u9476cisor0yoy3ul 192.168.64.11:2377
 ```
 
 The swarm can grow (or shrink) dynamically as needs change, and workloads will automatically be moved and load-balanced.
@@ -286,4 +286,3 @@ Updated.
 ```
 
 Before we can use this in production, we need to secure it behind HTTPS and also add a [Hook Rule](https://github.com/adnanh/webhook/blob/master/docs/Hook-Rules.md) to check for a deploy token or meet some other secure criteria.
-
