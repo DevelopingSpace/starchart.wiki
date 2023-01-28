@@ -4,9 +4,8 @@
 
 ### Docker ###
 - Install docker
-
-### Copy the .env file ###
 - cp .env.example .env
+- docker compose up -d
 
 ### Run commands ###
 1. Install dependencies using `npm install`
