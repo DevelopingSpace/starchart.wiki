@@ -1,11 +1,29 @@
+_For now it's a mess of collected instructions, they will become a comprehensive and step-by-step guide eventually_
+
 ### PostgreSQL ###
 - [Postgres App Client](https://postgresapp.com/downloads.html) or 
 - https://www.postgresql.org/download/
 
-### Docker ###
-- Install docker
-- cp .env.example .env
-- docker compose up -d
+
+### Dev environment setup ###
+```sh
+# Create an .env based on the example
+$ cp .env.example .env
+
+# Start MySQL in docker
+$ docker compose up
+# Wait for the db to finish starting, it takes a few seconds before it's ready...
+
+# Setup the database
+$ npm run setup
+
+# Start the app, which will be running on localhost:3000
+$ npm run dev
+
+# You can visually see the database using:
+$ npm run db:studio
+```
+
 
 ### Run commands ###
 1. Install dependencies using `npm install`
