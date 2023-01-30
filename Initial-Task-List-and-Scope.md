@@ -12,7 +12,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Server        | Stef, Taimoor, Eakam, Tymur    | Taimoor           |
 | Data          | Taimoor, Chen-Yuan             | Chen-Yuan         |
 | Auth          | Stefan Frunza                  | Stefan              |
-| Notifications | Taimoor                        |                   |
+| Notifications | Taimoor                        | Taimoor                |
 | DNS           | Alex, Won                      | Won               |
 | Certs         | Denes, Won                     | Denes             |
 | Development   | Alex, Won                      |                   |
