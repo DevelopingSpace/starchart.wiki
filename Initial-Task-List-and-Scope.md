@@ -11,13 +11,13 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Web           | Eakam, Mario, Tymyr            | Eakam             |
 | Server        | Stef, Taimoor, Eakam, Tymur    | Taimoor           |
 | Data          | Taimoor, Chen-Yuan             | Chen-Yuan         |
-| Auth          | Stefan Frunza                  | Stefan              |
-| Notifications | Taimoor                        | Taimoor                |
+| Auth          | Stefan Frunza                  | Stefan            |
+| Notifications | Taimoor                        | Taimoor           |
 | DNS           | Alex, Won                      | Won               |
 | Certs         | Denes, Won                     | Denes             |
-| Development   | Alex, Won                      |                   |
+| Development   | Alex, Won                      | Won               |
 | Testing       | Stef, Eakam                    | Eakam             |
-| Deploy        | Stef                           |                   |
+| Deploy        | Stef                           | Stef, Dave        |
 | Docs          | Alex                           |                   |
 
 ### Web
