@@ -27,7 +27,6 @@
 <hr />  
 
 ### Documentation in the works ###
-- [CONTRIBUTING.md](https://github.com/Seneca-CDOT/starchart/wiki/%5BUnder-construction%5D-CONTRIBUTING)
 - [Setup](https://github.com/Seneca-CDOT/starchart/wiki/%5BUnder-construction%5D-Set-up-documentation)
 
 _[Don't like this sidebar? Let me know what to improve on!](https://github.com/sirinoks)_
