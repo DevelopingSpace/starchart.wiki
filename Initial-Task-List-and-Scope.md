@@ -8,13 +8,13 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 | Category      | Interested                     | Assigned          |
 | ------------- | ------------------------------ |-------------------|
-| Web           | Eakam, Mario, Tymyr                   |                   |
-| Server        | Stef, Taimoor, Eakam, Tymur           |                   |
+| Web           | Eakam, Mario, Tymyr            |                   |
+| Server        | Stef, Taimoor, Eakam, Tymur    |                   |
 | Data          | Taimoor, Chen-Yuan             |                   |
 | Auth          | Stefan Frunza                  |                   |
 | Notifications | Taimoor                        |                   |
 | DNS           | Alex, Won                      |                   |
-| Certs         | Denes Adam Dolhay, Won         |                   |
+| Certs         | Denes, Won                     | Denes             |
 | Development   | Alex, Won                      |                   |
 | Testing       | Stef, Eakam                    |                   |
 | Deploy        | Stef                           |                   |
