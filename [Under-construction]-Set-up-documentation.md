@@ -7,6 +7,9 @@ _For now it's a mess of collected instructions, they will become a comprehensive
 
 ### Dev environment setup ###
 ```sh
+# Install dependencies
+$ npm install
+
 # Create an .env based on the example
 $ cp .env.example .env
 
@@ -24,6 +27,7 @@ $ npm run dev
 $ npm run db:studio
 ```
 
+Note: If `npm run dev` fails, you might need to run `npm run build` first
 
 ### Run commands ###
 1. Install dependencies using `npm install`
