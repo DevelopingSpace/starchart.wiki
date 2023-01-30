@@ -11,7 +11,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Web           | Eakam, Mario, Tymyr            |                   |
 | Server        | Stef, Taimoor, Eakam, Tymur    | Taimoor           |
 | Data          | Taimoor, Chen-Yuan             | Chen-Yuan         |
-| Auth          | Stefan Frunza                  |                   |
+| Auth          | Stefan Frunza                  | Stefan              |
 | Notifications | Taimoor                        |                   |
 | DNS           | Alex, Won                      | Won               |
 | Certs         | Denes, Won                     | Denes             |
