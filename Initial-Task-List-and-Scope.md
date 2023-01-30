@@ -9,7 +9,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Category      | Interested                     | Assigned          |
 | ------------- | ------------------------------ |-------------------|
 | Web           | Eakam, Mario, Tymyr            |                   |
-| Server        | Stef, Taimoor, Eakam, Tymur    |                   |
+| Server        | Stef, Taimoor, Eakam, Tymur    | Taimoor           |
 | Data          | Taimoor, Chen-Yuan             |                   |
 | Auth          | Stefan Frunza                  |                   |
 | Notifications | Taimoor                        |                   |
