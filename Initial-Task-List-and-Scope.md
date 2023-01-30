@@ -8,7 +8,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 | Category      | Interested                     | Assigned          |
 | ------------- | ------------------------------ |-------------------|
-| Web           | Eakam, Mario, Tymyr            |                   |
+| Web           | Eakam, Mario, Tymyr            | Eakam             |
 | Server        | Stef, Taimoor, Eakam, Tymur    | Taimoor           |
 | Data          | Taimoor, Chen-Yuan             | Chen-Yuan         |
 | Auth          | Stefan Frunza                  | Stefan              |
@@ -16,7 +16,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | DNS           | Alex, Won                      | Won               |
 | Certs         | Denes, Won                     | Denes             |
 | Development   | Alex, Won                      |                   |
-| Testing       | Stef, Eakam                    |                   |
+| Testing       | Stef, Eakam                    | Eakam             |
 | Deploy        | Stef                           |                   |
 | Docs          | Alex                           |                   |
 
