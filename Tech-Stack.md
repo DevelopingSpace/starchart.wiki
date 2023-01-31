@@ -13,7 +13,7 @@ Here is a starting point for the technology we'll use to build Starchart.
 1. ORM: [Prisma](https://www.prisma.io/)
 1. Unit Testing: [Jest](https://jestjs.io/)
 1. E2E Testing: [Playwright](https://playwright.dev/)
-1. DNS: [PowerDNS (self-hosted)](https://www.powerdns.com/) or [Route53 (AWS Cloud)](https://aws.amazon.com/route53/)
+1. DNS: [Route53 (AWS Cloud)](https://aws.amazon.com/route53/)
 1. Certificates: [Let's Encrypt](https://letsencrypt.org/) and [node-acme-client](https://github.com/publishlab/node-acme-client)
 1. Tooling: Prettier, ESLint, Docker, docker-compose
 1. CI/CD: GitHub Actions
