@@ -13,8 +13,9 @@ _Prisma is an open source ORM._
 To set up a virtual database, you will need a [schema file](https://www.prisma.io/docs/concepts/components/prisma-schema). A schema is the main config file for Prisma. It usually is called `schema.prisma`. Here is an example of one:
 
 ```prisma
+//This part connects you to your database
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -68,6 +69,91 @@ Prisma's main goal is to make application developers more productive when workin
 - Auto-completion in code editors instead of needing to look up documentation
 
 ![image](https://user-images.githubusercontent.com/13803161/215904972-71c9190f-cc31-4d91-805c-792ac0c94117.png)
+
+# Examples #
+
+### [Setting up Prisma](https://www.prisma.io/docs/getting-started/setup-prisma/add-to-existing-project/relational-databases-typescript-mysql) ###
+_For an existing SQL database_
+#### Prerequisites ####
+- an existing Node.js project with a `package.json`
+- [Node.js](https://nodejs.org/en/) installed on your machine
+- a [MySQL](https://www.mysql.com/) database server running and a database with at least one table
+
+Make sure you have your database [connection URL](https://www.prisma.io/docs/reference/database-reference/connection-urls) (that includes your authentication credentials) at hand! If you don't have a database server running and just want to explore Prisma, check out the [Quickstart](https://www.prisma.io/docs/getting-started/quickstart).
+
+#### Set up ####
+As a first step, navigate into your project directory that contains the `package.json` file.
+
+Next, add the Prisma CLI as a development dependency to your project:
+
+```
+npm install prisma --save-dev
+```
+You can now invoke the Prisma CLI by prefixing it with npx:
+```
+npx prisma
+```
+Next, set up your Prisma project by creating your [Prisma schema](https://www.prisma.io/docs/concepts/components/prisma-schema) file template with the following command:
+```
+npx prisma init
+```
+This command does two things:
+
+- creates a new directory called `prisma` that contains a file called `schema.prisma`, which contains the Prisma schema with your database connection variable and schema models
+- creates the [`.env` file](https://www.prisma.io/docs/guides/development-environment/environment-variables#using-env-files) in the root directory of the project, which is used for defining environment variables (such as your database connection)
+
+
+### [Connecting to MySQL](https://www.prisma.io/docs/concepts/database-connectors/mysql) ###
+To connect your database, you need to set the `url` field of the `datasource` block in your Prisma schema to your database [connection URL](https://www.prisma.io/docs/reference/database-reference/connection-urls):
+
+```prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+```
+Note that the default schema created by `prisma init` uses PostgreSQL, so you first need to switch the `provider` to `mysql`:
+
+```prisma
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+```
+In this case, the `url` is [set via an environment variable](https://www.prisma.io/docs/concepts/components/prisma-schema#accessing-environment-variables-from-the-schema) which is defined in `.env`:
+```env
+DATABASE_URL="mysql://johndoe:randompassword@localhost:3306/mydb"
+```
+
+The fields passed to the `datasource` block are:
+
+- `provider`: Specifies the `mysql` data source connector.
+- `url`: Specifies the [connection URL](https://www.prisma.io/docs/concepts/database-connectors/mysql#connection-url) for the MySQL database server. In this case, an [environment variable is used](https://www.prisma.io/docs/concepts/components/prisma-schema#accessing-environment-variables-from-the-schema) to provide the connection URL.
+
+#### Connection URL ####
+
+Here's an overview of the components needed for a MySQL connection URL:
+
+![image](https://user-images.githubusercontent.com/13803161/215913491-7ef8a0b0-b775-4281-a6b4-87fcad10b227.png)
+
+You now need to adjust the connection URL to point to your own database.
+
+As an example, for a MySQL database hosted on AWS RDS, the [connection URL](https://www.prisma.io/docs/reference/database-reference/connection-urls) might look similar to this:
+
+```env
+DATABASE_URL="mysql://johndoe:XXX@mysql–instance1.123456789012.us-east-1.rds.amazonaws.com:3306/mydb"
+```
+When running MySQL locally, your connection URL typically looks similar to this:
+```env
+DATABASE_URL="mysql://root:randompassword@localhost:3306/mydb"
+```
+
+This is basic information to get started. To continue with your exploration of Prisma, please follow one of the official guides:
+- To continue where we left off, proceed to the [introspection step](https://www.prisma.io/docs/getting-started/setup-prisma/add-to-existing-project/relational-databases/introspection-typescript-mysql). 
+- To play around with Prisma, go for [quickstart guide](https://www.prisma.io/docs/getting-started/quickstart).
+- To start from scratch using MySQL database, use [this guide](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases-typescript-mysql).
+---
+## Other examples ##
 
 ### [Example queries](https://www.prisma.io/docs/concepts/overview/what-is-prisma#import-and-instantiate-prisma-client) ###
 
@@ -123,20 +209,27 @@ Database migration is the process of migrating data from one or more source data
 
 Database migrations basically track granular changes to your database schema.
 
-## See also: ##
+# Links #
+
+### See also: ###
 - [Prisma official documentation](https://www.prisma.io/docs)
 - [Prisma with REST stack](https://www.prisma.io/docs/concepts/overview/prisma-in-your-stack/rest)
 - [Prisma data guide](https://www.prisma.io/dataguide)
+- [CRUD](https://www.prisma.io/docs/concepts/components/prisma-client/crud)
 
----
-### Sources: ###
+## Sources: ##
+ORM:
 - [What is an ORM, how does it work, and how should I use one?](https://stackoverflow.com/questions/1279613/what-is-an-orm-how-does-it-work-and-how-should-i-use-one)
 - [What is an ORM - The meaning of Object Relational Mapping Database Tools](https://www.freecodecamp.org/news/what-is-an-orm-the-meaning-of-object-relational-mapping-database-tools/)
 
+Prisma docs:
 - [What is Prisma?](https://www.prisma.io/docs/concepts/overview/what-is-prisma)
 - [Why Prisma?](https://www.prisma.io/docs/concepts/overview/why-prisma)
 - [Prisma schema](https://www.prisma.io/docs/concepts/components/prisma-schema)
+- [Set up Prisma guide, when adding to an existing project that has MySQL](https://www.prisma.io/docs/getting-started/setup-prisma/add-to-existing-project/relational-databases-typescript-mysql)
+- [MySQL](https://www.prisma.io/docs/concepts/database-connectors/mysql)
 
+Other:
 - [A next-generation ORM: Prisma](https://medium.com/sliit-foss/a-next-generation-orm-prisma-3c3f2b46bd5b)
 - [Database migration: Concepts and principles](https://cloud.google.com/architecture/database-migration-concepts-principles-part-1)
 - [Database migration: What it is and how to do it](https://www.cloudbees.com/blog/database-migration)
