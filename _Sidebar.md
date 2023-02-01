@@ -24,6 +24,7 @@
 - [Remix](https://github.com/Seneca-CDOT/starchart/wiki/Remix)
 - [SAML2 and SSO](https://github.com/Seneca-CDOT/starchart/wiki/SAML2-and-SSO)
 - [Satellite](https://github.com/Seneca-CDOT/starchart/wiki/Satellite)
+- [Prisma](https://github.com/Seneca-CDOT/starchart/wiki/Prisma)
 <hr />  
 
 ### Documentation in the works ###
