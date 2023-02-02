@@ -70,18 +70,17 @@ Prisma's main goal is to make application developers more productive when workin
 
 ![image](https://user-images.githubusercontent.com/13803161/215904972-71c9190f-cc31-4d91-805c-792ac0c94117.png)
 
-# Examples #
-
-### [Setting up Prisma](https://www.prisma.io/docs/getting-started/setup-prisma/add-to-existing-project/relational-databases-typescript-mysql) ###
+# [Set up](https://www.prisma.io/docs/getting-started/setup-prisma/add-to-existing-project/relational-databases-typescript-mysql) #
 _For an existing SQL database_
-#### Prerequisites ####
+
+#### 0. Prerequisites ####
 - an existing Node.js project with a `package.json`
 - [Node.js](https://nodejs.org/en/) installed on your machine
 - a [MySQL](https://www.mysql.com/) database server running and a database with at least one table
 
 Make sure you have your database [connection URL](https://www.prisma.io/docs/reference/database-reference/connection-urls) (that includes your authentication credentials) at hand! If you don't have a database server running and just want to explore Prisma, check out the [Quickstart](https://www.prisma.io/docs/getting-started/quickstart).
 
-#### Set up ####
+#### 1. Set up ####
 As a first step, navigate into your project directory that contains the `package.json` file.
 
 Next, add the Prisma CLI as a development dependency to your project:
@@ -103,7 +102,7 @@ This command does two things:
 - creates the [`.env` file](https://www.prisma.io/docs/guides/development-environment/environment-variables#using-env-files) in the root directory of the project, which is used for defining environment variables (such as your database connection)
 
 
-### [Connecting to MySQL](https://www.prisma.io/docs/concepts/database-connectors/mysql) ###
+### 2. [Connecting to MySQL](https://www.prisma.io/docs/concepts/database-connectors/mysql) ###
 To connect your database, you need to set the `url` field of the `datasource` block in your Prisma schema to your database [connection URL](https://www.prisma.io/docs/reference/database-reference/connection-urls):
 
 ```prisma
@@ -148,7 +147,7 @@ When running MySQL locally, your connection URL typically looks similar to this:
 DATABASE_URL="mysql://root:randompassword@localhost:3306/mydb"
 ```
 
-This is basic information to get started. To continue with your exploration of Prisma, please follow one of the official guides:
+3. This is basic information to get started. To continue with your exploration of Prisma, please follow one of the official guides:
 - To continue where we left off, proceed to the [introspection step](https://www.prisma.io/docs/getting-started/setup-prisma/add-to-existing-project/relational-databases/introspection-typescript-mysql). 
 - To play around with Prisma, go for [quickstart guide](https://www.prisma.io/docs/getting-started/quickstart).
 - To start from scratch using MySQL database, use [this guide](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases-typescript-mysql).
