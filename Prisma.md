@@ -196,7 +196,7 @@ const filteredPosts = await prisma.post.findMany({
 With Prisma Migrate, Prisma's integrated database migration tool, the workflow looks as follows:
 
 1. Manually adjust your [Prisma data model](https://www.prisma.io/docs/concepts/components/prisma-schema/data-model)
-2. Migrate your development database using the prisma migrate dev CLI command
+2. Migrate your development database using the `prisma migrate dev` CLI command
 3. Use Prisma Client in your application code to access your database
 
 
