@@ -152,6 +152,60 @@ DATABASE_URL="mysql://root:randompassword@localhost:3306/mydb"
 - To play around with Prisma, go for [quickstart guide](https://www.prisma.io/docs/getting-started/quickstart).
 - To start from scratch using MySQL database, use [this guide](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases-typescript-mysql).
 ---
+Construction area
+
+
+### [Write your first query](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases/querying-the-database-typescript-mysql) ###
+Now that you have generated Prisma Client, you can start writing queries to read and write data in your database. For the purpose of this guide, you'll use a plain Node.js script to explore some basic features of Prisma Client.
+
+Create a new file named index.ts and add the following code to it:
+
+index.ts
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+
+async function main() {
+  // ... you will write your Prisma Client queries here
+}
+
+main()
+  .then(async () => {
+    await prisma.$disconnect()
+  })
+  .catch(async (e) => {
+    console.error(e)
+    await prisma.$disconnect()
+    process.exit(1)
+  })
+Here's a quick overview of the different parts of the code snippet:
+
+Import the PrismaClient constructor from the @prisma/client node module
+Instantiate PrismaClient
+Define an async function named main to send queries to the database
+Call the main function
+Close the database connections when the script terminates
+Inside the main function, add the following query to read all User records from the database and print the result:
+
+index.ts
+async function main() {
+  // ... you will write your Prisma Client queries here
+  const allUsers = await prisma.user.findMany()
+  console.log(allUsers)
+}
+Now run the code with this command:
+
+npx ts-node index.ts 
+This should print an empty array because there are no User records in the database yet:
+
+[]
+
+
+
+
+
+
+---
 ## Other examples ##
 
 ### [Example queries](https://www.prisma.io/docs/concepts/overview/what-is-prisma#import-and-instantiate-prisma-client) ###
