@@ -1,12 +1,5 @@
 ## Overview ##
 
-# Release 0.2 Workload
-
-| Issue | Description | Status | Assignee |
-| ----- | ----------- | ------ | -------- |
-| Creating UI | Implementing UI that takes inspiration [Figma](https://www.figma.com/file/XAcnMIC1y4qumWinSalHI9/Starchart-UI?node-id=2175%3A3569&t=nNa9P6BxIFHxnKxg-1) template <br><ul><li> - [ ] Implementing login UI </li> <li> - [ ] Implementing Domain List UI </li> </ul> | Pending | Tymur, Mario | 
-
-
 [Chakra UI](https://chakra-ui.com/) is a library that simplifies the process of creating the front-end of their website, by providing them with tools that are both easy to learn, and implement
 <br /><br />
 
