@@ -189,6 +189,27 @@ async function main() {
 }
 ```
 
+Run the following commands:
+```
+npx prisma db
+```
+To pull to pull the schema to `schema.prisma`;
+
+```
+npm install @prisma/client
+```
+To install Prisma client;
+
+```
+npx prisma generate
+```
+To generate the client base on the pulled schema in `schema.prisma`;
+
+```
+run npm install typescript ts-node @types/node --save-dev
+```
+To install `typescript`, `ts-node`, and `@types/node`.
+
 Now run the code with this command:
 
 ```
