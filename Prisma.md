@@ -150,6 +150,27 @@ DATABASE_URL="mysql://root:randompassword@localhost:3306/mydb"
 ### 3. [Write your first query](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases/querying-the-database-typescript-mysql) ###
 Now that you have generated Prisma Client, you can start writing queries to read and write data in your database. For the purpose of this guide, you'll use a plain Node.js script to explore some basic features of Prisma Client.
 
+__Run the following commands__:
+```
+npx prisma db pull
+```
+- to pull to pull the schema to `schema.prisma`;
+
+```
+npm install @prisma/client
+```
+- to install Prisma client;
+
+```
+npx prisma generate
+```
+- to generate the client base on the pulled schema in `schema.prisma`;
+
+```
+npm install typescript ts-node @types/node --save-dev
+```
+- to install `typescript`, `ts-node`, and `@types/node`.
+
 Create a new file named `index.ts` and add the following code to it:
 
 ```ts
@@ -188,27 +209,6 @@ async function main() {
   console.log(allUsers)
 }
 ```
-
-Run the following commands:
-```
-npx prisma db
-```
-To pull to pull the schema to `schema.prisma`;
-
-```
-npm install @prisma/client
-```
-To install Prisma client;
-
-```
-npx prisma generate
-```
-To generate the client base on the pulled schema in `schema.prisma`;
-
-```
-run npm install typescript ts-node @types/node --save-dev
-```
-To install `typescript`, `ts-node`, and `@types/node`.
 
 Now run the code with this command:
 
