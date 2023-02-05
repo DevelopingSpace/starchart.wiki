@@ -19,6 +19,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Testing       | Stef, Eakam                    | Eakam             |
 | Deploy        | Stef                           | Stef, Dave        |
 | Docs          | Alex                           | Alex              |
+| Queue         | Denes                          |                   |
 
 ### Web
 
