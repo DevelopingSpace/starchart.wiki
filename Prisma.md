@@ -148,7 +148,7 @@ DATABASE_URL="mysql://root:randompassword@localhost:3306/mydb"
 ```
 
 ### 3. [Write your first query](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases/querying-the-database-typescript-mysql) ###
-Now that you have generated Prisma Client, you can start writing queries to read and write data in your database. For the purpose of this guide, you'll use a plain Node.js script to explore some basic features of Prisma Client.
+NYou can now start writing queries to read and write data in your database. For the purpose of this guide, you'll use a plain Node.js script to explore some basic features of Prisma Client.
 
 __Run the following commands__:
 ```
