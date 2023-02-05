@@ -147,20 +147,16 @@ When running MySQL locally, your connection URL typically looks similar to this:
 DATABASE_URL="mysql://root:randompassword@localhost:3306/mydb"
 ```
 
-3. This is basic information to get started. To continue with your exploration of Prisma, please follow one of the official guides:
-- To continue where we left off, proceed to the [introspection step](https://www.prisma.io/docs/getting-started/setup-prisma/add-to-existing-project/relational-databases/introspection-typescript-mysql). 
-- To play around with Prisma, go for [quickstart guide](https://www.prisma.io/docs/getting-started/quickstart).
-- To start from scratch using MySQL database, use [this guide](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases-typescript-mysql).
 ---
 Construction area
 
 
-### [Write your first query](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases/querying-the-database-typescript-mysql) ###
+### 3. [Write your first query](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases/querying-the-database-typescript-mysql) ###
 Now that you have generated Prisma Client, you can start writing queries to read and write data in your database. For the purpose of this guide, you'll use a plain Node.js script to explore some basic features of Prisma Client.
 
-Create a new file named index.ts and add the following code to it:
+Create a new file named `index.ts` and add the following code to it:
 
-index.ts
+```ts
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
@@ -178,37 +174,171 @@ main()
     await prisma.$disconnect()
     process.exit(1)
   })
+```
+
 Here's a quick overview of the different parts of the code snippet:
 
-Import the PrismaClient constructor from the @prisma/client node module
-Instantiate PrismaClient
-Define an async function named main to send queries to the database
-Call the main function
-Close the database connections when the script terminates
-Inside the main function, add the following query to read all User records from the database and print the result:
+1. Import the `PrismaClient` constructor from the @prisma/client node module
+2. Instantiate `PrismaClient`
+3. Define an `async` function named `main` to send queries to the database
+4. Call the `main` function
+5. Close the database connections when the script terminates
+Inside the main function, add the following query to read all `User` records from the database and print the result:
 
-index.ts
+```ts
 async function main() {
   // ... you will write your Prisma Client queries here
   const allUsers = await prisma.user.findMany()
   console.log(allUsers)
 }
+```
+
 Now run the code with this command:
 
-npx ts-node index.ts 
+```
+npx ts-node index.ts
+```
+
 This should print an empty array because there are no User records in the database yet:
 
+```
 []
+```
 
+### 4. Write data into the database ###
+The `findMany` query you used in the previous section only reads data from the database (although it was still empty). In this section, you'll learn how to write a query to write new records into the `Post` and `User` tables.
 
+Adjust the `main` function to send a `create` query to the database:
 
+```ts
+async function main() {
+  await prisma.user.create({
+    data: {
+      name: 'Alice',
+      email: 'alice@prisma.io',
+      posts: {
+        create: { title: 'Hello World' },
+      },
+      profile: {
+        create: { bio: 'I like turtles' },
+      },
+    },
+  })
 
+  const allUsers = await prisma.user.findMany({
+    include: {
+      posts: true,
+      profile: true,
+    },
+  })
+  console.dir(allUsers, { depth: null })
+}
+```
 
+This code creates a new `User` record together with new `Post` and `Profile` records using a [nested write](https://www.prisma.io/docs/concepts/components/prisma-client/relation-queries#nested-writes) query. The `User` record is connected to the two other ones via the `Post.author` ↔ `User.posts` and `Profile.user` ↔ `User.profile` [relation fields](https://www.prisma.io/docs/concepts/components/prisma-schema/relations#relation-fields) respectively.
+
+Notice that you're passing the [`include`](https://www.prisma.io/docs/concepts/components/prisma-client/select-fields#include-relations-and-select-relation-fields) option to `findMany` which tells Prisma Client to include the `posts` and `profile` relations on the returned `User` objects.
+
+Run the code with this command:
+
+```
+npx ts-node index.ts
+```
+
+The output should look similar to this:
+```ts
+[
+  {
+    email: 'alice@prisma.io',
+    id: 1,
+    name: 'Alice',
+    posts: [
+      {
+        content: null,
+        createdAt: 2020-03-21T16:45:01.246Z,
+        id: 1,
+        published: false,
+        title: 'Hello World',
+        authorId: 1,
+      }
+    ],
+    profile: {
+      bio: 'I like turtles',
+      id: 1,
+      userId: 1,
+    }
+  }
+]
+```
+
+The query added new records to the `User` and the `Post` tables:
+
+#### User ####
+id | email | name
+-- | -- | --
+1 | "alice@prisma.io" | "Alice"
+
+#### Post ####
+id | createdAt | title | content | published | authorId
+-- | -- | -- | -- | -- | --
+1 | 2020-03-21T16:45:01.246Z | "Hello World" | null | false | 1
+
+#### Profile ####
+id | bio | userId
+-- | -- | --
+1 | "I like turtles" | 1
+
+> Note: The numbers in the `authorId` column on `Post` and `userId` column on `Profile` both reference the `id` column of the `User` table, meaning the `id` value `1` column therefore refers to the first (and only) `User` record in the database.
+
+Before moving on to the next section, you'll "publish" the `Post` record you just created using an `update` query. Adjust the `main` function as follows:
+
+```ts
+async function main() {
+  const post = await prisma.post.update({
+    where: { id: 1 },
+    data: { published: true },
+  })
+  console.log(post)
+}
+```
+Now run the code using the same command as before:
+
+```
+npx ts-node index.ts
+```
+
+You will see the following output:
+
+```ts
+{
+  id: 1,
+  title: 'Hello World',
+  content: null,
+  published: true,
+  authorId: 1
+}
+```
+
+The Post record with an id of 1 now got updated in the database:
+
+#### Post ####
+
+id | title | content | published | authorId
+-- | -- | -- | -- | --
+1 | "Hello World" | null | true | 1
+
+Fantastic, you just wrote new data into your database for the first time using Prisma Client 🚀
+
+### 5. Next steps ###
+This tutorial was a combination of official Prisma guides. If you would like to go in deeper, please try them out:
+- Steps 1 and 2 were the same, however, for step 3 you should continue onto the [introspecting your database with Prisma](https://www.prisma.io/docs/getting-started/setup-prisma/add-to-existing-project/relational-databases/introspection-typescript-mysql) step. This guide is used when you are [adding Prisma to an existing project](https://www.prisma.io/docs/getting-started/setup-prisma/add-to-existing-project/relational-databases-typescript-mysql).
+- Step 3 was taken from the [Quickstart guide](https://www.prisma.io/docs/getting-started/quickstart) which is intended for you to just play around.
+- To start from scratch using MySQL database, use [this guide](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases-typescript-mysql).
 
 ---
-## Other examples ##
+## Examples ##
 
-### [Example queries](https://www.prisma.io/docs/concepts/overview/what-is-prisma#import-and-instantiate-prisma-client) ###
+### [Common queries](https://www.prisma.io/docs/concepts/overview/what-is-prisma#import-and-instantiate-prisma-client) ###
 
 - Import and instantiate prisma client
 ```ts
@@ -216,6 +346,7 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 ```
+
 - Retrieve all `User` records from the database
 
 ```ts
@@ -244,9 +375,32 @@ const filteredPosts = await prisma.post.findMany({
 })
 ```
 
+- Create a new `User` and a new `Post` record in the same query
+```ts
+// Run inside `async` function
+const user = await prisma.user.create({
+  data: {
+    name: 'Alice',
+    email: 'alice@prisma.io',
+    posts: {
+      create: { title: 'Join us for Prisma Day 2020' },
+    },
+  },
+})
+```
+
+- Update an existing `Post` record
+```ts
+// Run inside `async` function
+const post = await prisma.post.update({
+  where: { id: 42 },
+  data: { published: true },
+})
+```
+
 ### [Typical Prisma workflows](https://www.prisma.io/docs/concepts/overview/what-is-prisma#typical-prisma-workflows) ###
 
-With Prisma Migrate, Prisma's integrated database migration tool, the workflow looks as follows:
+With `Prisma Migrate`, Prisma's integrated database migration tool, the workflow looks as follows:
 
 1. Manually adjust your [Prisma data model](https://www.prisma.io/docs/concepts/components/prisma-schema/data-model)
 2. Migrate your development database using the `prisma migrate dev` CLI command
@@ -269,6 +423,7 @@ Database migrations basically track granular changes to your database schema.
 - [Prisma with REST stack](https://www.prisma.io/docs/concepts/overview/prisma-in-your-stack/rest)
 - [Prisma data guide](https://www.prisma.io/dataguide)
 - [CRUD](https://www.prisma.io/docs/concepts/components/prisma-client/crud)
+- [Using Prisma Migrate](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases/using-prisma-migrate-typescript-mysql)
 
 ## Sources: ##
 ORM:
