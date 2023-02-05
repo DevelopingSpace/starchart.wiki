@@ -21,6 +21,12 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Docs          | Alex                           | Alex              |
 | Queue         | Denes                          |                   |
 
+## Challenges
+
+| Category | Due           | Challenge                                                                            |
+| -------- | ------------- | ------------------------------------------------------------------------------------ |
+| Certs    | Milestone 0.2 | Should be able to issue (staging) a cert with manual control and no DNS verification |
+
 ### Web
 
 - We'll need some page designs very quickly.  Start looking at existing DNS/Cert UIs (e.g., AWS, CloudFlare, Azure, Google Cloud, Namecheap, etc).  How do they solve this UX?  Learn from them, and let's not waste time inventing new UI.
