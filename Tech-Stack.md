@@ -19,3 +19,5 @@ Here is a starting point for the technology we'll use to build Starchart.
 1. CI/CD: GitHub Actions
 
 It is assumed everyone on the team will have to learn some/all of these technologies, and knowing them beforehand is not a prerequisite.  This will be a project of learning, research, and experimentation.
+
+[Architecture doc](https://drive.google.com/file/d/1-oxG4HhDDdjcBEKxWQoYKUbs7Gij_INa/view?usp=sharing)
