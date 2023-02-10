@@ -23,12 +23,12 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 ## Challenges
 
-| Category | Due           | Challenge                                                                            |
-| -------- | ------------- | ------------------------------------------------------------------------------------ |
-| Certs    | Milestone 0.2 | Should be able to issue (staging) a cert with manual control and no DNS verification |
-| Auth | Milestone 0.2 | Setting up docker container for test SAML idp, see what I can do with SAMLIFY. |
-| Notifications | Milestone 0.2 | Ensure that we are able to successfully send test notifications | 
-| Data | Milestone 0.2 | Have seeding work for tables other than User table. |
+| Category      | Due           | Challenge                                                                            | Status |
+| ------------- | ------------- | ------------------------------------------------------------------------------------ | ------ |
+| Certs         | Milestone 0.2 | Should be able to issue (staging) a cert with manual control and no DNS verification | DONE   |
+| Auth          | Milestone 0.2 | Setting up docker container for test SAML idp, see what I can do with SAMLIFY.       |        |
+| Notifications | Milestone 0.2 | Ensure that we are able to successfully send test notifications                      |        |
+| Data          | Milestone 0.2 | Have seeding work for tables other than User table.                                  |        |
 
 ### Web
 
