@@ -8,8 +8,8 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 | Category      | Interested                     | Assigned          |
 | ------------- | ------------------------------ |-------------------|
-| Web           | Eakam, Mario, Tymyr            | Eakam             |
-| Server        | Stef, Taimoor, Eakam, Tymur    | Taimoor           |
+| Front end     | Eakam, Mario, Tymyr            | Eakam             |
+| Back end      | Stef, Taimoor, Eakam, Tymur    | Taimoor           |
 | Data          | Taimoor, Chen-Yuan             | Chen-Yuan         |
 | Auth          | Stefan Frunza                  | Stefan            |
 | Notifications | Taimoor                        | Taimoor           |
