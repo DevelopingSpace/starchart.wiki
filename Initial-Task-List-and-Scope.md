@@ -6,29 +6,29 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 
 ## Tasks
 
-| Category      | Interested                     | Assigned          |
-| ------------- | ------------------------------ |-------------------|
-| Front end     | Eakam, Mario, Tymyr            | Eakam             |
-| Back end      | Stef, Taimoor, Eakam, Tymur    | Taimoor           |
-| Data          | Taimoor, Chen-Yuan             | Chen-Yuan         |
-| Auth          | Stefan Frunza                  | Stefan            |
-| Notifications | Taimoor                        | Taimoor           |
-| DNS           | Alex, Won                      | Won               |
-| Certificates  | Denes, Won                     | Denes             |
-| Development   | Alex, Won                      | Won               |
-| Testing       | Stef, Eakam                    | Eakam             |
-| Deployment    | Stef                           | Stef, Dave        |
-| Docs          | Alex                           | Alex              |
-| Queue         | Denes                          |                   |
+| Category       | Interested                     | Assigned          |
+| -------------- | ------------------------------ |-------------------|
+| Front end      | Eakam, Mario, Tymyr            | Eakam             |
+| Back end       | Stef, Taimoor, Eakam, Tymur    | Taimoor           |
+| Data           | Taimoor, Chen-Yuan             | Chen-Yuan         |
+| Authentication | Stefan Frunza                  | Stefan            |
+| Notifications  | Taimoor                        | Taimoor           |
+| DNS            | Alex, Won                      | Won               |
+| Certificates   | Denes, Won                     | Denes             |
+| Development    | Alex, Won                      | Won               |
+| Testing        | Stef, Eakam                    | Eakam             |
+| Deployment     | Stef                           | Stef, Dave        |
+| Docs           | Alex                           | Alex              |
+| Queue          | Denes                          |                   |
 
 ## Challenges
 
-| Category      | Due           | Challenge                                                                            | Status |
-| ------------- | ------------- | ------------------------------------------------------------------------------------ | ------ |
-| Certificates  | Milestone 0.2 | Should be able to issue (staging) a cert with manual control and no DNS verification | DONE   |
-| Auth          | Milestone 0.2 | Setting up docker container for test SAML idp, see what I can do with SAMLIFY.       |        |
-| Notifications | Milestone 0.2 | Ensure that we are able to successfully send test notifications                      |        |
-| Data          | Milestone 0.2 | Have seeding work for tables other than User table.                                  |        |
+| Category       | Due           | Challenge                                                                            | Status |
+| -------------- | ------------- | ------------------------------------------------------------------------------------ | ------ |
+| Certificates   | Milestone 0.2 | Should be able to issue (staging) a cert with manual control and no DNS verification | DONE   |
+| Authentication | Milestone 0.2 | Setting up docker container for test SAML idp, see what I can do with SAMLIFY.       |        |
+| Notifications  | Milestone 0.2 | Ensure that we are able to successfully send test notifications                      |        |
+| Data           | Milestone 0.2 | Have seeding work for tables other than User table.                                  |        |
 
 ### Web
 
