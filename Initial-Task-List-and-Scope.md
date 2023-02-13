@@ -17,7 +17,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Certs         | Denes, Won                     | Denes             |
 | Development   | Alex, Won                      | Won               |
 | Testing       | Stef, Eakam                    | Eakam             |
-| Deploy        | Stef                           | Stef, Dave        |
+| Deployment    | Stef                           | Stef, Dave        |
 | Docs          | Alex                           | Alex              |
 | Queue         | Denes                          |                   |
 
