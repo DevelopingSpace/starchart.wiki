@@ -18,7 +18,7 @@ This list needs to be turned into Issues and, very quickly, this list should bec
 | Development    | Alex, Won                      | Won               |
 | Testing        | Stef, Eakam                    | Eakam             |
 | Deployment     | Stef                           | Stef, Dave        |
-| Docs           | Alex                           | Alex              |
+| Documentation  | Alex                           | Alex              |
 | Queue          | Denes                          |                   |
 
 ## Challenges
