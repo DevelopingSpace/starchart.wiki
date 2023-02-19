@@ -29,5 +29,6 @@
 
 ### Developer documentation ###
 - [Setup](https://github.com/Seneca-CDOT/starchart/wiki/%5BUnder-construction%5D-Set-up-documentation)
+- [CI pipeline overview](https://github.com/DevelopingSpace/starchart/wiki/CI-pipeline-overview)
 
 _[Don't like this sidebar? Let me know what to improve on!](https://github.com/sirinoks)_
