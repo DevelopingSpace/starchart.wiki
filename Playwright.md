@@ -69,3 +69,49 @@ By default, traces are recorded on the 1st rerun of a test. Thus, is a test fail
 
 Traces can be viewed by opening the HTML Report for a failed test under the `Traces` tab. Viewing a trace shows a timeline view of how the test run went.  
 More information can be found [here](https://playwright.dev/docs/trace-viewer).
+
+# Debugging Failures in CI
+> These instructions apply to the [current CI setup in starchart](https://github.com/DevelopingSpace/starchart/blob/6719cee3c2d0d1d5d29022c6dc04d8fa1f7322e1/.github/workflows/ci.yaml#L127).  
+
+You can download the test run report from the Summary page of the GitHub Actions run:
+- Navigate to the Summary page of the failed run. For example:
+  ![Summary page of failed run](https://user-images.githubusercontent.com/67077705/224285301-81678e8c-5368-43cc-b85f-a3435a728f55.png)
+
+- Scroll down to find `Artifacts`, and click to download the report. This will download a `.zip` file.
+  ![Artifacts section](https://user-images.githubusercontent.com/67077705/224285652-efcb68fe-8b12-4611-ac15-ff5758fbb567.png)
+
+- Extract the `.zip` into a folder, for example, playwright-report. This zip file contains the following:  
+  - `index.html` - web app to show the result of the test run
+  - `data` - Trace and Video files
+  - `trace` - Miscellaneous files such as icons
+  However, there is no need to go through the files manually
+- Either navigate to a project where `playwright` is installed or install it globally with `npm install -g @playwright/test`
+- Run `npx playwright show-report playwright-report`, where `playwright-report` is the path to the extracted folder
+- This will serve the `HTML` report in a browser:
+  ![Served HTML report in browser](https://user-images.githubusercontent.com/67077705/224286849-c9530619-7c80-4cec-85a5-405e87f6058d.png)
+
+## View Video
+Playwright is configured to generate a video for a failed test on the first retry. In the above example, we can click on the first failed test and then on `Retry #1` to see the video of the test run:  
+
+![First retry tab](https://user-images.githubusercontent.com/67077705/224287780-0735bc3e-0005-43cb-b07b-0a0d60ec3a08.png)  
+
+Scroll down to play the video in the browser or download it:  
+
+<img width="700" alt="Failed test video" src="https://user-images.githubusercontent.com/67077705/224288110-f570ec86-e3c7-432e-9883-b24104ac48c4.png">  
+
+## View Trace
+
+Similarly, on the same page, you can view a trace:  
+
+![Failed test trace](https://user-images.githubusercontent.com/67077705/224288647-96becec6-4358-4872-931c-e1f447d70517.png)
+
+Simply click on the trace or right click and open it in a new tab:  
+
+<img width="1080" alt="image" src="https://user-images.githubusercontent.com/67077705/224289528-36de4ad2-029e-439b-8612-8e77ae1214b9.png"> 
+
+Here you can click through the actions on the left to see what was happening through the test.   
+You can also view the Dev Console, Network, and other information for each of these steps:  
+<img width="400" alt="image" src="https://user-images.githubusercontent.com/67077705/224290118-357571d1-e8f5-44b6-95be-c8e44d7fcbd7.png">
+
+
+
