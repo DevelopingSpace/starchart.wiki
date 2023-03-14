@@ -1,3 +1,14 @@
+- [Overview](#overview)
+- [Test Syntax](#test-syntax)
+  - [Test Hooks](#test-hooks)
+- [Codegen](#codegen)
+  - [Additional options](#additional-options)
+- [Test Reports](#test-reports)
+- [Trace Viewer](#trace-viewer)
+- [Debugging Failures in CI](#debugging-failures-in-ci)
+  - [View Video](#view-video)
+  - [View Trace](#view-trace)
+
 # Overview
 [Playwright](https://playwright.dev/) is a framework used for end-to-end testing of web applications. End-to-end testing is meant to simulate how a user would use the application.  
 Playwright supports multiple languages including JavaScript, TypeScript and has a bunch of cool features, including:
