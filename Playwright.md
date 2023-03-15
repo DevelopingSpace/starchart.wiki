@@ -5,7 +5,7 @@
   - [Additional options](#additional-options)
 - [Test Reports](#test-reports)
 - [Trace Viewer](#trace-viewer)
-- [Debugging Failures in CI](#debugging-failures-in-ci)
+- [Debugging CI Failures](#debugging-ci-failures)
   - [View Video](#view-video)
   - [View Trace](#view-trace)
   - [View DOM Snapshots](#view-dom-snapshots)
@@ -82,7 +82,7 @@ By default, traces are recorded on the 1st rerun of a test. Thus, is a test fail
 Traces can be viewed by opening the HTML Report for a failed test under the `Traces` tab. Viewing a trace shows a timeline view of how the test run went.  
 More information can be found [here](https://playwright.dev/docs/trace-viewer).
 
-# Debugging Failures in CI
+# Debugging CI Failures
 > These instructions apply to the [current CI setup in starchart](https://github.com/DevelopingSpace/starchart/blob/6719cee3c2d0d1d5d29022c6dc04d8fa1f7322e1/.github/workflows/ci.yaml#L127).  
 
 You can download the test run report from the Summary page of the GitHub Actions run:
