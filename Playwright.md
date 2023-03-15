@@ -8,6 +8,7 @@
 - [Debugging Failures in CI](#debugging-failures-in-ci)
   - [View Video](#view-video)
   - [View Trace](#view-trace)
+  - [View DOM Snapshots](#view-dom-snapshots)
 
 # Overview
 [Playwright](https://playwright.dev/) is a framework used for end-to-end testing of web applications. End-to-end testing is meant to simulate how a user would use the application.  
@@ -118,11 +119,16 @@ Similarly, on the same page, you can view a trace:
 
 Simply click on the trace or right click and open it in a new tab:  
 
-<img width="1080" alt="image" src="https://user-images.githubusercontent.com/67077705/224289528-36de4ad2-029e-439b-8612-8e77ae1214b9.png"> 
+<img width="1080" alt="opening trace" src="https://user-images.githubusercontent.com/67077705/224289528-36de4ad2-029e-439b-8612-8e77ae1214b9.png"> 
 
 Here you can click through the actions on the left to see what was happening through the test.   
 You can also view the Dev Console, Network, and other information for each of these steps:  
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/67077705/224290118-357571d1-e8f5-44b6-95be-c8e44d7fcbd7.png">
 
+## View DOM Snapshots
 
+When viewing a trace, you can also open the DOM snapshot for a specific action:
 
+![opening DOM snapshot](https://user-images.githubusercontent.com/67077705/225401766-cf3acf4a-9b3c-47e0-90dd-273e08848bd8.png)
+
+This will open a DOM snapshot in a new tab. You can use Dev Tools on the snapshot as you would normally do for any other webpage.
