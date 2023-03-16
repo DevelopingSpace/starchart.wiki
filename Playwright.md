@@ -5,6 +5,12 @@
   - [Additional options](#additional-options)
 - [Test Reports](#test-reports)
 - [Trace Viewer](#trace-viewer)
+- [Running the tests](#running-the-tests)
+  - [Running using scripts](#running-using-scripts)
+- [Starchart Config](#starchart-config)
+  - [Base URL](#base-url)
+  - [Projects](#projects)
+  - [Using the stored login state](#using-the-stored-login-state)
 - [Debugging CI Failures](#debugging-ci-failures)
   - [View Video](#view-video)
   - [View Trace](#view-trace)
@@ -81,6 +87,85 @@ By default, traces are recorded on the 1st rerun of a test. Thus, is a test fail
 
 Traces can be viewed by opening the HTML Report for a failed test under the `Traces` tab. Viewing a trace shows a timeline view of how the test run went.  
 More information can be found [here](https://playwright.dev/docs/trace-viewer).
+
+# Running the tests
+Before any of these steps, it is important that you have run `npm install` (if needed), and `npm run docker`. This is to ensure that any required docker containers are running.
+
+## Running using scripts
+When running the tests using scripts, ensure that you are not already running the app using any of the run scripts (eg: `npm run dev`). This is because the test scripts also run the app before running the tests, using the same `PORT` as the run scripts.  
+
+We have two scripts specified in `package.json` to run the tests:
+
+- `test:e2e:dev`
+  This script uses the `dev` script to run the app, and then runs the tests
+
+- `test:e2e:run`
+  Running this script will first build the app (`pretest:e2e:run`), then start the app using the `start:e2e` script, and then run the tests. This is also the same script that is used by our CI `E2E-Tests` job that runs on GitHub Actions.
+
+After the tests are run, a playwright report will be automatically served in your browser.
+
+# Starchart Config
+Our playwright configuration has comments explaining different settings. Some of the important ones that affect how tests are written are described below. 
+> For more information about configuration in general, please refer to the [docs](https://playwright.dev/docs/test-configuration).
+
+## Base URL
+We set a base URL of `http://localhost:${process.env.PORT}` in our config. The PORT will be read from the environment variables that are used when the app is run using the test scripts. Thus, when writing the tests, we don't need to specify the full URL to navigate to a page:
+
+```ts
+await page.goto('/domains/new');
+```
+vs
+```ts
+await page.goto('http://localhost:8080/domains/new'); // This is not necessary
+```
+
+## Projects
+We have several projects to run the tests in different browsers and viewports.  
+The `setup` project is used to store a user's logged in state, and is specified as a dependency for all of the other projects:
+
+```ts
+{
+  name: 'setup',
+  testMatch: /.*\.setup\.ts/,
+},
+{
+  name: 'chromium',
+  use: {
+    ...devices['Desktop Chrome'],
+  },
+  dependencies: ['setup'],
+},
+```
+
+This ensures that the `setup` project is run before the other projects are run, allowing us to use the stored login state in other tests rather than having to login before each tests.  
+
+As specified in the `testMatch` regex, ending with `.setup.ts` will be run for setup. The other projects use the default value for `testMatch`, which is `.*(test|spec)\.(js|ts|mjs)`.
+
+The login state is stored in the `test/e2e/.auth` directory. Since this is generated every time the tests are run, we do not commit this to git.
+
+## Using the stored login state
+
+We have a `util` function in `test/e2e/utils.ts` to use this stored login state:
+
+```ts
+/**
+ * Logs in as user using the shared auth state created in auth.setup.ts
+ * This should be called at the top of a describe block or a test file
+ */
+export function loggedInAsUser() {
+  return test.use({ storageState: 'test/e2e/.auth/user.json' });
+}
+```
+Simply call it in a `describe` block or at the top of the test file. 
+> Using this in a `beforeAll` or `beforeEach` hook will return an error.
+
+```ts
+import { loggedInAsUser } from './utils';
+...
+test.describe('authenticated as user', () => {
+  loggedInAsUser();
+  ...
+```
 
 # Debugging CI Failures
 > These instructions apply to the [current CI setup in starchart](https://github.com/DevelopingSpace/starchart/blob/6719cee3c2d0d1d5d29022c6dc04d8fa1f7322e1/.github/workflows/ci.yaml#L127).  
