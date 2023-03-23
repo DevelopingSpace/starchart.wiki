@@ -94,13 +94,16 @@ Before any of these steps, it is important that you have run `npm install` (if n
 ## Running using scripts
 When running the tests using scripts, ensure that you are not already running the app using any of the run scripts (eg: `npm run dev`). This is because the test scripts also run the app before running the tests, using the same `PORT` as the run scripts.  
 
-We have two scripts specified in `package.json` to run the tests:
+We have three scripts specified in `package.json` to run the tests:
 
 - `test:e2e:dev`
   This script uses the `dev` script to run the app, and then runs the tests
 
 - `test:e2e:run`
   Running this script will first build the app (`pretest:e2e:run`), then start the app using the `start:e2e` script, and then run the tests. This is also the same script that is used by our CI `E2E-Tests` job that runs on GitHub Actions.
+
+- `e2e`
+  Running this script will use Playwright's new UI View, which is a graphical viewer for running and debugging tests.  If you are developing or debugging tests, this can be extremely useful for seeing what is going on.  See [this demo of the feature](https://www.youtube.com/watch?v=jF0yA-JLQW0)
 
 After the tests are run, a playwright report will be automatically served in your browser.
 
