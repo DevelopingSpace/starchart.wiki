@@ -1,6 +1,14 @@
+## Setup ##
+
+1. Make sure that the list is formatted as a checkbox `- [ ]`
+2. Any issue that has been resolved should be marked as completed `- [X]`
+3. Feedback that we don't need can be marked with a strikthrough [~~Text~~]
+
+---
+
 ### Landing Page ###
 - [ ] They were confused on why we have "Manage" on DNS and Certificate card when there are currently no available certificate or records
-- [ ] They asked if we can have a footer on whom to contact when they require help
+- [ ] ~~They asked if we can have a footer on whom to contact when they require help~~
 
 ### Header ###
 ---
