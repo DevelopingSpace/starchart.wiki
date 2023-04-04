@@ -11,6 +11,7 @@
 - [Architecture](https://github.com/Seneca-CDOT/starchart/wiki/Architecture)
 - [Data architecture](https://github.com/Seneca-CDOT/starchart/wiki/Data-Architecture)
 - [User stories](https://github.com/Seneca-CDOT/starchart/wiki/User-Stories)
+- [User Feedback](https://github.com/DevelopingSpace/starchart/wiki/User-Feedback)
 
 ### Technologies ###
 - [Amazon route 53](https://github.com/Seneca-CDOT/starchart/wiki/Amazon-Route-53)
