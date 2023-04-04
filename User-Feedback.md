@@ -2,7 +2,7 @@
 
 1. Make sure that the list is formatted as a checkbox `- [ ]`
 2. Any issue that has been resolved should be marked as completed `- [X]`
-3. Feedback that we don't need can be marked with a strikthrough [~~Text~~]
+3. Feedback that we don't need can be marked with a strikthrough [~~Text~~], to prevent duplicating them if removed
 
 ---
 
