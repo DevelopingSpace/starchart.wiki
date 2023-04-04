@@ -8,7 +8,7 @@
 
 ### Landing Page ###
 - [ ] They were confused on why we have "Manage" on DNS and Certificate card when there are currently no available certificate or records
-- [ ] ~~They asked if we can have a footer on whom to contact when they require help~~
+- [ ] They asked if we can have a footer on whom to contact when they require help
 
 ### Header ###
 ---
