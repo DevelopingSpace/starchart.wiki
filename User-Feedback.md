@@ -13,17 +13,18 @@
 ### Header ###
 ---
 ### DNS Record Table ###
-
+- [ ] It was not obvious that you need to click Search button on `dnschecker.org` before you can see the status of a DNS Record
 ### DNS Record Form (Create) ### 
 - [ ] User will rollback to a previous page to learn what to insert on each form labels
 - [X] DNS Record Name does not indicate that only uppercases are invalid
   - [X] User was confused why they received an error based on the given error message
 - [X] There is not enough information to allow the user to understand what to write on the form
   - [X] No information on what "Value" is required for each "Type"
+- [ ] It was not obvious that Value means the Value field because Value is a generic term
 
 ### DNS Record Form (Edit) ### 
 ---
 ### Certificate (Request) ###
-
+- [ ] Image does not have an alt tag
 ### Certificate (Display) ###
 ---
