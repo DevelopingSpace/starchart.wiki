@@ -13,7 +13,7 @@
 ### Header ###
 ---
 ### DNS Record Table ###
-- [X] It was not obvious that you need to click Search button on `dnschecker.org` before you can see the status of a DNS Record
+- [ ] It was not obvious that you need to click Search button on `dnschecker.org` before you can see the status of a DNS Record
 ### DNS Record Form (Create) ### 
 - [ ] User will rollback to a previous page to learn what to insert on each form labels
 - [X] DNS Record Name does not indicate that only uppercases are invalid
@@ -26,6 +26,6 @@
 ---
 ### Certificate (Request) ###
 - [ ] Image does not have an alt tag
-- [X] It was not obvious whether the user had to stay on the page after a certificate request. 
+- [ ] It was not obvious whether the user had to stay on the page after a certificate request. 
 ### Certificate (Display) ###
 ---
