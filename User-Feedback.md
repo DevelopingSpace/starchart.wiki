@@ -14,6 +14,7 @@
 ---
 ### DNS Record Table ###
 - [ ] It was not obvious that you need to click Search button on `dnschecker.org` before you can see the status of a DNS Record
+- [ ] It was not obvious how to check the status of created record on DNS checker website as it does not update anything
 ### DNS Record Form (Create) ### 
 - [ ] User will rollback to a previous page to learn what to insert on each form labels
 - [X] DNS Record Name does not indicate that only uppercases are invalid
