@@ -26,5 +26,6 @@
 ---
 ### Certificate (Request) ###
 - [ ] Image does not have an alt tag
+- [X] It was not obvious whether the user had to stay on the page after a certificate request. 
 ### Certificate (Display) ###
 ---
