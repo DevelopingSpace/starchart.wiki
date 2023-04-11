@@ -13,7 +13,7 @@
 ### Header ###
 ---
 ### DNS Record Table ###
-- [ ] It was not obvious that you need to click Search button on `dnschecker.org` before you can see the status of a DNS Record
+- [X] It was not obvious that you need to click Search button on `dnschecker.org` before you can see the status of a DNS Record
 ### DNS Record Form (Create) ### 
 - [ ] User will rollback to a previous page to learn what to insert on each form labels
 - [X] DNS Record Name does not indicate that only uppercases are invalid
