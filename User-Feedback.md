@@ -11,6 +11,8 @@
 - [ ] They asked if we can have a footer on whom to contact when they require help
 
 ### Header ###
+- [ ] It is not clear that the links in the header are links, there is not clear hover animations
+- [ ] Particularly unclear how to return to home page, only indication is cursor changing on hovering title
 ---
 ### DNS Record Table ###
 - [ ] It was not obvious that you need to click Search button on `dnschecker.org` before you can see the status of a DNS Record
@@ -25,6 +27,9 @@
 
 ### DNS Record Form (Edit) ### 
 ---
+### DNS Records Instruction Page ###
+- [ ] the FAQ sit flush with the bottom of the page which makes it feel as though there is more content to scroll, perhaps leave a slight margin between bottom of page and FAQ
+--- 
 ### Certificate (Request) ###
 - [ ] Image does not have an alt tag
 - [ ] It was not obvious whether the user had to stay on the page after a certificate request. 
