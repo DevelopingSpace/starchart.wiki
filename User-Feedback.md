@@ -34,4 +34,6 @@
 - [ ] Image does not have an alt tag
 - [ ] It was not obvious whether the user had to stay on the page after a certificate request. 
 ### Certificate (Display) ###
+### Certificate Instructions ###
+- [ ] https://www.sslshopper.com/ link should open in new tab
 ---
