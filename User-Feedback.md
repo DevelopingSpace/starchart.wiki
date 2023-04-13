@@ -37,6 +37,7 @@
 ### Certificate (Display) ###
 ### Certificate Instructions ###
 - [ ] https://www.sslshopper.com/ link should open in new tab
+---
 ### Notifications
 - [ ] Add hyperlink linking to the web app, so the user does not have to manually type the domain in the address bar
 ---
