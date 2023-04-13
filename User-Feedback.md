@@ -25,7 +25,7 @@
 - [X] There is not enough information to allow the user to understand what to write on the form
   - [X] No information on what "Value" is required for each "Type"
 - [ ] It was not obvious that Value means the Value field because Value is a generic term
-- [ ] The instruction text below the main heading would look better as an ordered or unordered list  
+- [ ] The instruction text below the main heading contains a set of steps which would look better as an ordered or unordered list  
 ### DNS Record Form (Edit) ### 
 ---
 ### DNS Records Instruction Page ###
