@@ -9,10 +9,12 @@
 ### Landing Page ###
 - [ ] They were confused on why we have "Manage" on DNS and Certificate card when there are currently no available certificate or records
 - [ ] They asked if we can have a footer on whom to contact when they require help
+- [ ] Instruction is very clear about what to do and the steps toward completion
 
 ### Header ###
 - [ ] It is not clear that the links in the header are links, there is not clear hover animations
 - [ ] Particularly unclear how to return to home page, only indication is cursor changing on hovering title
+
 ---
 ### DNS Record Table ###
 - [ ] It was not obvious that you need to click Search button on `dnschecker.org` before you can see the status of a DNS Record
