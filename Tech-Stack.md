@@ -15,7 +15,7 @@ Here is a starting point for the technology we'll use to build Starchart.
 1. E2E Testing: [Playwright](https://playwright.dev/)
 1. DNS: [Route53 (AWS Cloud)](https://aws.amazon.com/route53/)
 1. Certificates: [Let's Encrypt](https://letsencrypt.org/) and [node-acme-client](https://github.com/publishlab/node-acme-client)
-1. Tooling: Prettier, ESLint, Docker, docker-compose
+1. Tooling: Prettier, Oxc, Docker, docker-compose
 1. CI/CD: GitHub Actions
 
 It is assumed everyone on the team will have to learn some/all of these technologies, and knowing them beforehand is not a prerequisite.  This will be a project of learning, research, and experimentation.
